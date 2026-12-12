@@ -62,7 +62,10 @@ test("player projection excludes GM-only and unrevealed content without leaking 
   assert.deepEqual(projected.nodes.map((node) => node.id).sort(), ["beat-1", "scene-1"]);
   assert.ok(!projected.nodes.some((node) => node.id === "secret-child"));
   assert.deepEqual(projected.edges.map((edge) => edge.id), ["edge-public"]);
-  assert.equal(projected.sources.length, 1);
+  assert.equal("sources" in projected, false);
+  assert.equal("passages" in projected, false);
+  assert.equal("sourcePassageIds" in projected.nodes[0], false);
+  assert.equal("sourceClassification" in projected.nodes[0], false);
   const revealed = projectPreparationGraph(graph, { role: "player", revealedNodeIds: ["reveal-1"] });
   assert.ok(revealed.nodes.some((node) => node.id === "reveal-1"));
 });
