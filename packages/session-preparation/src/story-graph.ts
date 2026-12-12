@@ -87,7 +87,7 @@ export function analyzeStoryRoutes(
   const choices = graph.nodes.filter((node) => node.type === "player-prompt");
   const choiceIds = new Set(choices.map((node) => node.id));
   const choicesWithoutConsequences = [...choiceIds].filter((id) =>
-    !(edgesByFrom.get(id) ?? []).some((edge) => edge.kind === "results-in" && consequenceIds.has(edge.toNodeId)));
+    !(edgesByFrom.get(id) ?? []).some((edge) => edge.kind === "results-in"));
 
   return { routes, unreachableTargetNodeIds, choicesWithoutConsequences };
 }
