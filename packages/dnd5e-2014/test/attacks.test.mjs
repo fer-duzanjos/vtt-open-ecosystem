@@ -29,7 +29,7 @@ test("advantage and disadvantage use the selected d20 for critical outcomes", ()
   assert.equal(advantage.criticalHit, true);
   const disadvantage = rollAttackRoll(100, 1, {
     mode: "disadvantage",
-    random: (() => { const rolls = [0, 0.999]; return () => rolls.shift()!; })(),
+    random: (() => { const rolls = [0, 0.999]; return () => rolls.shift() ?? 0; })(),
   });
   assert.equal(disadvantage.criticalMiss, true);
 });
