@@ -99,3 +99,22 @@ This seed is deliberately marked `metadata-only`. It establishes searchable name
 The Grave Domain is intentionally absent from this SRD 5.1 seed. It must be represented by a separate catalog record associated with its actual published source and campaign source enablement. It must not be silently attributed to the SRD.
 
 Required attribution for SRD 5.1 is recorded in the source documentation and must accompany any redistributed SRD-derived content. The source record is not permission to copy non-SRD material.
+
+## Second versioned data package: SRD 5.2.1
+
+A separate `packages/dnd5e-2024` package now seeds the 2024-era SRD 5.2.1 character options. It is intentionally isolated from the 2014 package and uses the ruleset identifier `dnd5e-2024`.
+
+The metadata-only seed currently records:
+
+- 12 classes and the 12 subclasses listed in the SRD 5.2.1 contents.
+- The four SRD backgrounds: Acolyte, Criminal, Sage, and Soldier.
+- The nine SRD species: Dragonborn, Dwarf, Elf, Gnome, Goliath, Halfling, Human, Orc, and Tiefling.
+
+The catalog does not claim that all 2024 character options are present. In particular, feat names and mechanics, spells, equipment, class progression, and character-creation rules still need their own verified records and implementation. The seed is not a complete 2024 character builder.
+
+The SRD 5.2.1 document provides this required attribution for material derived from it:
+
+> This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Use the attribution exactly as provided by the source when redistributing SRD-derived material. This metadata-only package currently stores names and provenance, not copied rules text. The SRD 5.2.1 contents and publisher's conversion guide are the source of truth for the version boundary; the two rules packages must remain separate.
+
