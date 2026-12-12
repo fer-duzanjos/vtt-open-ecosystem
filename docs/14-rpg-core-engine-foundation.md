@@ -89,3 +89,14 @@ The rules package now includes focused operations for:
 - Grouping initiative from highest to lowest while preserving tied combatants as a group. An explicit tie-break value can order entries when the table has resolved it.
 
 These helpers deliberately do not implement death saving throws, massive damage, unconsciousness, critical-hit consequences, or the full combat turn state machine. Those require their own rules-specific services and tests. Initiative tie groups are not silently adjudicated by the engine.
+
+## D&D 5e (2014): death saving throws
+
+The rules package now models death saving throw counters and outcomes:
+- Rolls of 10–19 add one success; rolls of 2–9 add one failure.
+- A natural 1 adds two failures.
+- A natural 20 restores 1 hit point, clears both counters, and returns the character to a conscious state.
+- Three successes make the character stable; three failures mean death.
+- Damage while dying adds one failed save, or two failures if the damage is a critical hit.
+
+The helper validates state transitions and does not roll dice itself; callers provide the resolved d20 result. This keeps randomness in the shared dice/check layer and makes rules outcomes deterministic and testable.
