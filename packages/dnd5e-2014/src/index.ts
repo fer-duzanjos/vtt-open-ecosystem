@@ -33,3 +33,8 @@ export {
   rollSavingThrow,
 } from "./checks.js";
 export type { RollMode, D20CheckResult, D20CheckOptions } from "./checks.js";
+
+export { applyDamage, applyHealing, replaceTemporaryHitPoints } from "./hit-points.js";
+export type { DamageApplication } from "./hit-points.js";
+export { groupInitiative } from "./initiative.js";
+export type { InitiativeCombatant, InitiativeGroup } from "./initiative.js";
