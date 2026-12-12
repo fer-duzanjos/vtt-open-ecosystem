@@ -38,3 +38,5 @@ export { applyDamage, applyHealing, replaceTemporaryHitPoints } from "./hit-poin
 export type { DamageApplication } from "./hit-points.js";
 export { groupInitiative } from "./initiative.js";
 export type { InitiativeCombatant, InitiativeGroup } from "./initiative.js";
+export { resolveDeathSavingThrow, recordDamageWhileDying } from "./death-saves.js";
+export type { DeathState, DeathSavingThrowState, DeathSavingThrowResult } from "./death-saves.js";
