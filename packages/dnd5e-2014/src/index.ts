@@ -57,3 +57,6 @@ export type { CharacterActionCost, CharacterOptionDefinition, CharacterOptionAva
 
 export { resolveSpellCast, validateSpellcastingState } from "./spellcasting.js";
 export type { SpellAccess, SpellcastingResourceKind, CharacterSpellEntry, SpellSlotPool, CharacterSpellcastingState, SpellCastStatus, SpellCastResolution } from "./spellcasting.js";
+
+export { getMulticlassSpellSlotProgression } from "./multiclass-spell-slots.js";
+export type { SpellSlotProgression, MulticlassSpellcastingContribution, MulticlassSpellSlotProgression } from "./multiclass-spell-slots.js";
