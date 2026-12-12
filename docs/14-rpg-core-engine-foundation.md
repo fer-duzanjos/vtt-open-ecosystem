@@ -71,3 +71,11 @@ The rules package now resolves:
 The d20 source is injectable for deterministic tests. A natural 1 or 20 is not treated as an automatic failure or success for generic ability checks or saving throws. Attack-roll critical rules will be implemented separately rather than leaking into generic checks.
 
 Validation covers roll selection, modifier application, DC outcomes, natural results, and invalid inputs. These functions are ruleset-specific and remain independent of any user interface or platform adapter.
+
+## D&D 5e (2014): character foundation
+
+The character model now stores class levels as separate entries and derives total character level by summing them. Multiclass entries must use supported, unique class names; each class level and the combined character level are validated against the 1–20 range.
+
+The optional combat profile stores resolved Armor Class, walking speed, initiative bonus, and hit points. Current, maximum, and temporary hit points remain separate. Maximum HP and AC are stored values rather than guessed calculations: equipment, class features, level-up hit point choices, and effects must be resolved by later domain services.
+
+Initiative is derived from Dexterity modifier plus the explicit initiative bonus. This keeps feature-based bonuses separate from ability scores. The current model intentionally does not yet calculate armor formulas, hit point progression, hit dice, or other movement modes.
