@@ -2,7 +2,7 @@ import type { EncounterPlan } from "./encounters.js";
 
 export type EncounterRuntimeStatus = "not-started" | "active" | "victory" | "defeat" | "abandoned";
 export type EncounterResolution = "victory" | "defeat" | "abandoned";
-export type EncounterRuntimeEventKind = "started" | "objective-completed" | "phase-activated" | "trigger-fired" | "resolved";
+export type EncounterRuntimeEventKind = "started" | "round-advanced" | "objective-completed" | "phase-activated" | "trigger-fired" | "environment-event-recorded" | "resolved";
 
 export interface EncounterRuntimeEvent {
   readonly id: string;
@@ -50,6 +50,49 @@ export function startEncounter(
     id: event.id, kind: "started", occurredAt: event.occurredAt,
     description: event.description ?? "Encounter started.",
   }, { status: "active", currentRound: 1 });
+}
+
+export function advanceEncounterRound(
+  plan: EncounterPlan,
+  state: EncounterRuntimeState,
+  expectedRevision: number,
+  event: { readonly id: string; readonly occurredAt: string; readonly description?: string },
+): EncounterRuntimeState {
+  assertCurrent(plan, state, expectedRevision);
+  assertActive(state);
+  return append(state, {
+    id: event.id, kind: "round-advanced", occurredAt: event.occurredAt,
+    description: event.description ?? "Round advanced.",
+  }, { currentRound: state.currentRound + 1 });
+}
+
+export function recordEncounterEnvironmentEvent(
+  plan: EncounterPlan,
+  state: EncounterRuntimeState,
+  environmentEventId: string,
+  expectedRevision: number,
+  event: { readonly id: string; readonly occurredAt: string; readonly description?: string },
+): EncounterRuntimeState {
+  assertCurrent(plan, state, expectedRevision);
+  assertActive(state);
+  const planned = plan.environmentEvents.find((item) => item.id === environmentEventId);
+  if (!planned) throw new RangeError("Encounter environment event was not found.");
+  if (planned.triggerId && !state.firedTriggerIds.includes(planned.triggerId)) {
+    throw new RangeError("Environment event trigger has not fired.");
+  }
+  if (planned.phaseId && planned.timing === "phase-entry" && state.activePhaseId !== planned.phaseId) {
+    throw new RangeError("Environment event phase is not active.");
+  }
+  if (planned.phaseId && planned.timing === "phase-exit" && !state.completedPhaseIds.includes(planned.phaseId)) {
+    throw new RangeError("Environment event phase has not been completed.");
+  }
+  if (state.eventLog.some((item) => item.recordId === environmentEventId && item.kind === "environment-event-recorded")) {
+    throw new RangeError("Encounter environment event has already been recorded.");
+  }
+  return append(state, {
+    id: event.id, kind: "environment-event-recorded", occurredAt: event.occurredAt,
+    description: event.description ?? planned.description, recordId: environmentEventId,
+  }, {});
 }
 
 export function completeEncounterObjective(
