@@ -53,6 +53,7 @@ The structure is a target architecture; it does not imply that all packages alre
 - [Initial research findings](docs/10-initial-research-findings.md)
 - [Adapter capability contract](docs/11-adapter-capability-contract.md)
 - [Free-first development policy](docs/12-free-first-development.md)
+- [Owlbear prototype validation](docs/13-owlbear-prototype-validation.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
