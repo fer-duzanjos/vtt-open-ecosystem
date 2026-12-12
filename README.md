@@ -36,7 +36,7 @@ docs/ (including adr/)
 Implemented packages include `packages/rpg-core/`, `packages/dnd5e-2014/`, `packages/dnd5e-2024/`, and the initial pure-domain `packages/session-preparation/`. The read-only companion prototype lives in `apps/companion-owlbear/`.
 
 ## Current status
-**RPG and preparation domain foundations.** The session preparation package now validates source registries, passage provenance, hierarchical scene nodes, relationship edges, review status, and player-safe projections. It is a pure domain package; no file upload/parser, database, AI extraction, or user interface is implemented yet. GitHub Actions builds and tests all domain packages.
+**RPG and preparation domain foundations.** The session preparation package validates source registries, passage provenance, hierarchical scene nodes, relationship edges, review status, and player-safe projections. Player projections omit source-document metadata and excerpts. Encounter planning and its runtime lifecycle track objectives, phases, triggers, event history, and explicit GM resolution without assuming victory from hit points. It is a pure domain package; no file upload/parser, database, AI extraction, or user interface is implemented yet. GitHub Actions builds and tests all domain packages.
 
 ## Documentation
 - [Project vision](docs/00-project-vision.md)
