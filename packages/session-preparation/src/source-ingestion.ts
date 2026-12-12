@@ -62,7 +62,7 @@ export function ingestTextSource(input: TextSourceInput): IngestedTextSource {
 
 function splitParagraphs(text: string): Array<{ start: number; end: number; text: string }> {
   const result: Array<{ start: number; end: number; text: string }> = [];
-  const separator = /\\r?\\n[ \\t]*\\r?\\n+/g;
+  const separator = /\r?\n[ \t]*\r?\n+/g;
   let cursor = 0;
   for (const match of text.matchAll(separator)) {
     appendParagraph(result, text, cursor, match.index ?? cursor);
