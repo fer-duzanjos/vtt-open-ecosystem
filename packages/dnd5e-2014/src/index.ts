@@ -51,3 +51,6 @@ export type { RageProgression, RageTurnActivity } from "./rage.js";
 
 export { resolveWildShapeForm } from "./wild-shape-form.js";
 export type { WildShapeCreatureProfile, WildShapeResolvedForm } from "./wild-shape-form.js";
+
+export { resolveCharacterOptions } from "./character-options.js";
+export type { CharacterActionCost, CharacterOptionDefinition, CharacterOptionAvailabilityInput, CharacterOptionStatus, ResolvedCharacterOption, CharacterOptionAvailability } from "./character-options.js";
