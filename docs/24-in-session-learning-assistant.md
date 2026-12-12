@@ -144,3 +144,18 @@ It resolves explicitly acquired character options against class/character-level 
 The resolver builds action-cost groups only from currently available options. Empty groups are omitted, so the UI must not show an empty bonus-action or reaction section. Generic rules education can still explain what those action categories mean, but turn recommendations must be based on this resolved character-specific list.
 
 This is a foundational resolver, not yet a complete feature catalogue or a full encounter-state evaluator. The caller must supply the acquired options and reliable current restrictions/resources; the resolver deliberately does not infer class features from class name alone.
+
+
+## Spell access and slot eligibility resolver
+
+The D&D 5e (2014) package now includes a first structured spellcasting model in `packages/dnd5e-2014/src/spellcasting.ts`.
+
+It keeps separate records for:
+- spell access (`known`, `prepared`, `spellbook`, or `always-prepared`);
+- spell level (including level 0 cantrips);
+- ordinary spell-slot pools and Pact Magic pools;
+- current ability to cast spells (for example, while a form or condition prevents casting).
+
+`resolveSpellCast` determines whether a recorded spell is accessible, prepared where required, and has an eligible slot pool. It permits a higher-level slot to cast a lower-level spell, never requires a slot for a cantrip, and distinguishes an unprepared spellbook entry from an exhausted slot pool. It returns eligible pool IDs and slot levels but does not spend a slot; spending remains an explicit, separately confirmed game action.
+
+This is deliberately a resource-eligibility foundation, not a complete class spellcasting implementation. The caller must supply authoritative class-specific access/preparation data and slot pools. Preparation limits, spell-known progression, ritual rules, slot recovery, multiclass slot calculations, and Pact Magic interaction still require dedicated rules resolvers and tests. The UI must not infer that a character can cast a spell merely because its name appears in a spellbook or compendium.
