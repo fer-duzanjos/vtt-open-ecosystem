@@ -143,3 +143,14 @@ The 2024 package now records the four SRD 5.2.1 backgrounds' eligible ability sc
 - No resulting ability score may exceed 20.
 
 The validator receives the six base ability scores and proposed increases, returns validation issues, and identifies the background's fixed Origin feat. It does not apply the increases to the character, implement feat effects, grant proficiency mechanics, or generate equipment. Those remain separate systems. The values were checked against the official [SRD 5.2.1 Character Origins section](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=83).
+
+
+## 2024 ability-score generation
+
+The 2024 package now validates the three SRD 5.2.1 generation methods before background increases:
+
+- **Standard array:** the six values 15, 14, 13, 12, 10, and 8, each used once.
+- **Point cost:** six scores from 8 to 15, with a maximum spend of 27 points using the SRD cost table.
+- **Random generation:** six integer totals from 3 to 18. The package validates the resulting totals; it does not roll dice or verify the underlying four-dice/drop-lowest procedure.
+
+The package also provides a unique assignment of the six generated scores to the six abilities and the standard ability modifier calculation. Background increases remain a separate validation step, so the builder can preserve the order of generation, assignment, and origin adjustments. The reference is the official [SRD 5.2.1 ability-score section](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=21).
