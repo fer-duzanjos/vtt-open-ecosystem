@@ -58,3 +58,14 @@ test("rejects stale revisions and duplicate activation", () => {
   assert.throws(() => activateCharacterState(state, "rage", 110, 1), /revision conflict/);
   assert.throws(() => activateCharacterState(state, "rage", 110, 2), /already active/);
 });
+
+test("rejects ambiguous stat overrides from simultaneously active states", () => {
+  const overlapping = [
+    ...profiles,
+    { id: "might", name: "Might", kind: "mode", sourceFeatureId: "test", statOverrides: { strength: 18 } },
+  ];
+  let state = createCharacterStateCollection("character-1", baseStats, overlapping);
+  state = activateCharacterState(state, "rage", 100, 1);
+  state = activateCharacterState(state, "might", 110, 2);
+  assert.throws(() => getCharacterStateView(state), /Conflicting active character states/);
+});
