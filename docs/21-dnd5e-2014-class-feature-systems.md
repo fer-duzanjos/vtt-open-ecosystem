@@ -226,3 +226,8 @@ A spellbook entry is not automatically a prepared spell. Cantrips do not consume
 ### Multiclass slot calculation implementation
 
 The package now includes a data-driven 2014 multiclass Spellcasting slot table resolver. Full, half, and subclass-gated third-caster contributions are calculated separately; ordinary spell slots are not inflated by Pact Magic levels. The resolver returns slot counts by level and does not decide spell access, preparation, or resource expenditure. See `src/multiclass-spell-slots.ts`.
+
+
+### Rules-version and class-source boundary
+
+The class identifier list includes Artificer for supported expansion content, but Artificer is not one of the twelve original 2014 Player's Handbook classes. Its class progression must carry its own publication/source metadata and must not be presented as core PHB content. The multiclass slot resolver therefore supports a distinct `half-rounded-up` contribution for Artificer, while the ordinary Paladin/Ranger half-caster contribution remains rounded down. Campaign ruleset configuration must decide whether the class and its source are enabled.
