@@ -12,6 +12,11 @@ export type CharacterWorldLinkKind =
   | "informant" | "fugitive" | "outsider" | "born-in" | "citizen-of"
   | "lives-in" | "serves" | "owes-debt-to" | "custom";
 
+export type WorldTimelineEventKind =
+  | "founded" | "dissolved" | "alliance-formed" | "alliance-ended"
+  | "war-declared" | "war-ended" | "territory-changed" | "leadership-changed"
+  | "membership-started" | "membership-ended" | "exile" | "migration" | "custom";
+
 export interface WorldEntity {
   readonly id: string;
   readonly worldId: string;
@@ -54,11 +59,29 @@ export interface CharacterWorldLink {
   readonly notes?: string;
 }
 
+export interface WorldTimelineEvent {
+  readonly id: string;
+  readonly worldId: string;
+  readonly createdBy: string;
+  readonly kind: WorldTimelineEventKind;
+  readonly title: string;
+  readonly description?: string;
+  /** In-world date, not the date the record was entered. */
+  readonly occurredOn: string;
+  /** IDs of world entities affected by this event. */
+  readonly entityIds: readonly string[];
+  /** Optional character IDs affected by this event. */
+  readonly characterIds?: readonly string[];
+  readonly visibility: WorldVisibility;
+  readonly visibleToCharacterIds?: readonly string[];
+}
+
 export interface WorldGraph {
   readonly worldId: string;
   readonly entities: readonly WorldEntity[];
   readonly relationships: readonly WorldRelationship[];
   readonly characterLinks: readonly CharacterWorldLink[];
+  readonly timelineEvents: readonly WorldTimelineEvent[];
 }
 
 export interface CreateWorldGraphInput {
@@ -66,17 +89,19 @@ export interface CreateWorldGraphInput {
   readonly entities: readonly WorldEntity[];
   readonly relationships?: readonly WorldRelationship[];
   readonly characterLinks?: readonly CharacterWorldLink[];
+  readonly timelineEvents?: readonly WorldTimelineEvent[];
 }
 
-/** Builds a validated, immutable-by-contract graph snapshot; it does not persist or authorize access. */
 export function createWorldGraph(input: CreateWorldGraphInput): WorldGraph {
   requireText(input.worldId, "World id");
   const entities = input.entities.map((entity) => ({ ...entity }));
   const relationships = (input.relationships ?? []).map((item) => ({ ...item }));
   const characterLinks = (input.characterLinks ?? []).map((item) => ({ ...item }));
+  const timelineEvents = (input.timelineEvents ?? []).map((item) => ({ ...item, entityIds: [...item.entityIds] }));
   const entityIds = uniqueIds(entities, "World entity");
   uniqueIds(relationships, "World relationship");
   uniqueIds(characterLinks, "Character-world link");
+  uniqueIds(timelineEvents, "World timeline event");
 
   for (const entity of entities) {
     requireText(entity.id, "Entity id");
@@ -90,9 +115,7 @@ export function createWorldGraph(input: CreateWorldGraphInput): WorldGraph {
   for (const relationship of relationships) {
     requireText(relationship.createdBy, "Relationship creator");
     if (relationship.worldId !== input.worldId) throw new RangeError("Relationship belongs to a different world.");
-    if (relationship.sourceEntityId === relationship.targetEntityId) {
-      throw new RangeError("A world relationship must connect two different entities.");
-    }
+    if (relationship.sourceEntityId === relationship.targetEntityId) throw new RangeError("A world relationship must connect two different entities.");
     if (!entityIds.has(relationship.sourceEntityId) || !entityIds.has(relationship.targetEntityId)) {
       throw new RangeError("World relationship endpoint was not found in this world.");
     }
@@ -119,7 +142,40 @@ export function createWorldGraph(input: CreateWorldGraphInput): WorldGraph {
     validateDateRange(link.startsOn, link.endsOn);
   }
 
-  return { worldId: input.worldId, entities, relationships, characterLinks };
+  for (const event of timelineEvents) {
+    requireText(event.createdBy, "Timeline event creator");
+    requireText(event.title, "Timeline event title");
+    if (event.worldId !== input.worldId) throw new RangeError("Timeline event belongs to a different world.");
+    assertOneOf(event.kind, [
+      "founded", "dissolved", "alliance-formed", "alliance-ended", "war-declared", "war-ended",
+      "territory-changed", "leadership-changed", "membership-started", "membership-ended",
+      "exile", "migration", "custom",
+    ], "timeline event kind");
+    validateDateRange(event.occurredOn);
+    if (!event.entityIds.length || event.entityIds.some((id) => !entityIds.has(id))) {
+      throw new RangeError("Timeline event must reference existing entities in this world.");
+    }
+    if (event.characterIds?.some((id) => !id.trim())) throw new RangeError("Timeline event character ids cannot be empty.");
+    validateVisibility(event.visibility, event.visibleToCharacterIds);
+  }
+
+  return { worldId: input.worldId, entities, relationships, characterLinks, timelineEvents };
+}
+
+/** Adds an event without rewriting prior events; returns a new graph snapshot. */
+export function appendWorldTimelineEvent(graph: WorldGraph, event: WorldTimelineEvent): WorldGraph {
+  return createWorldGraph({
+    ...graph,
+    timelineEvents: [...graph.timelineEvents, event],
+  });
+}
+
+/** Returns events in chronological order, preserving insertion order for equal dates. */
+export function getWorldTimeline(graph: WorldGraph): readonly WorldTimelineEvent[] {
+  return graph.timelineEvents
+    .map((event, index) => ({ event, index }))
+    .sort((a, b) => a.event.occurredOn.localeCompare(b.event.occurredOn) || a.index - b.index)
+    .map(({ event }) => event);
 }
 
 export function getVisibleWorldGraph(
@@ -141,6 +197,9 @@ export function getVisibleWorldGraph(
       visible(item) && visibleIds.has(item.sourceEntityId) && visibleIds.has(item.targetEntityId)),
     characterLinks: graph.characterLinks.filter((item) =>
       visible(item) && item.characterId === viewer.characterId && visibleIds.has(item.entityId)),
+    timelineEvents: graph.timelineEvents.filter((item) =>
+      visible(item) && item.entityIds.every((id) => visibleIds.has(id)) &&
+      (!item.characterIds?.length || viewer.isGM || item.characterIds.includes(viewer.characterId ?? ""))),
   };
 }
 
