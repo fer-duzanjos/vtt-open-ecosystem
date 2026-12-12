@@ -159,3 +159,17 @@ It keeps separate records for:
 `resolveSpellCast` determines whether a recorded spell is accessible, prepared where required, and has an eligible slot pool. It permits a higher-level slot to cast a lower-level spell, never requires a slot for a cantrip, and distinguishes an unprepared spellbook entry from an exhausted slot pool. It returns eligible pool IDs and slot levels but does not spend a slot; spending remains an explicit, separately confirmed game action.
 
 This is deliberately a resource-eligibility foundation, not a complete class spellcasting implementation. The caller must supply authoritative class-specific access/preparation data and slot pools. Preparation limits, spell-known progression, ritual rules, slot recovery, multiclass slot calculations, and Pact Magic interaction still require dedicated rules resolvers and tests. The UI must not infer that a character can cast a spell merely because its name appears in a spellbook or compendium.
+
+
+## Multiclass spell-slot progression foundation
+
+The D&D 5e (2014) package now includes `getMulticlassSpellSlotProgression` in `packages/dnd5e-2014/src/multiclass-spell-slots.ts`.
+
+It calculates ordinary multiclass Spellcasting slots from explicitly supplied class contributions:
+- full caster levels count in full;
+- half-caster levels contribute half, rounded down;
+- third-caster levels contribute only when the caller confirms the character has the relevant subclass feature;
+- classes with no ordinary Spellcasting progression contribute zero;
+- Warlock Pact Magic is kept outside this calculation and remains a separate pool.
+
+The result contains the effective caster level and slot counts by spell level. This function does not determine whether a class feature is acquired, spells are prepared/known, or Pact Magic slots can be combined for a particular cast. Those remain separate responsibilities. Class progression metadata must supply the correct contribution type for the active ruleset.
