@@ -60,3 +60,5 @@ export type { SpellAccess, SpellcastingResourceKind, CharacterSpellEntry, SpellS
 
 export { getMulticlassSpellSlotProgression } from "./multiclass-spell-slots.js";
 export type { SpellSlotProgression, MulticlassSpellcastingContribution, MulticlassSpellSlotProgression } from "./multiclass-spell-slots.js";
+
+export { DND5E_2014_SRD_SOURCE, DND5E_2014_SRD_CATALOG_ENTRIES, DND5E_2014_SRD_CATALOG } from "./srd-catalog.js";
