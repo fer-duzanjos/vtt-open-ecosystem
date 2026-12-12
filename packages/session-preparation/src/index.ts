@@ -281,3 +281,5 @@ function requireText(value: string, label: string): void {
 function oneOf<T extends string>(value: string, choices: readonly T[], label: string): asserts value is T {
   if (!choices.includes(value as T)) throw new RangeError("Invalid " + label + ".");
 }
+
+export * from "./encounters.js";
