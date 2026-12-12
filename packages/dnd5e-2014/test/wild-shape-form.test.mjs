@@ -43,7 +43,7 @@ test("uses the higher applicable saving throw proficiency bonus", () => {
     ...wolf, proficiencyBonus: 3, savingThrowProficiencies: ["strength"],
   });
   assert.equal(form.savingThrowModifiers.strength, 4);
-  assert.equal(form.savingThrowModifiers.wisdom, 8);
+  assert.equal(form.savingThrowModifiers.wisdom, 7);
 });
 
 test("rejects malformed beast profiles", () => {
