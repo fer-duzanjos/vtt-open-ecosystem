@@ -1,0 +1,72 @@
+# D&D Content Catalog and Character Builder Availability
+
+## Purpose
+
+The character builder must not hard-code a short list of options. It needs a catalog that can represent content from multiple rules editions and sources, then resolve what a specific campaign and character can select.
+
+This catalog is metadata plus availability logic. A catalog entry does **not** imply that its complete rules text is implemented, that it is licensed for redistribution, or that it is enabled in a campaign.
+
+## Separate the dimensions
+
+Every option must carry independent metadata for:
+
+- **Ruleset/edition:** for example, `dnd5e-2014` and `dnd5e-2024` are distinct identifiers.
+- **Source:** the book, rules reference, authorized data package, third-party publication, or campaign homebrew from which the option originates.
+- **Distribution classification:** open, licensed, third-party, homebrew, or unknown. This is provenance metadata, not a legal determination or permission to reproduce source text.
+- **Content type:** class, subclass, species, background, feat, spell, equipment, proficiency, language, tool, feature, fighting style, invocation, maneuver, and other future types.
+- **Prerequisites:** character level, class level, ability score, and later prerequisite relationships.
+- **Campaign enablement:** the GM explicitly enables or disables each source for the campaign.
+- **Implementation status:** implemented, metadata-only, or planned.
+
+## Availability states
+
+The resolver returns every catalog entry with an explicit state:
+
+| State | Meaning |
+|---|---|
+| available | Correct ruleset, source enabled, prerequisites met, rules implemented |
+| wrong-ruleset | Entry belongs to a different ruleset or edition |
+| source-disabled | Source is not enabled in this campaign |
+| prerequisite-unmet | Character does not meet one or more requirements |
+| metadata-only | Entry can be identified and displayed, but mechanics are not implemented |
+| not-implemented | Entry is planned but not available |
+
+The interface should explain the reason. It may offer filters to hide unavailable options, but must not silently treat them as nonexistent. For a normal selection flow, only `available` entries are selectable.
+
+## Character builder behavior
+
+1. Select the campaign ruleset before showing choices.
+2. Show core options for that ruleset and only sources enabled by the GM.
+3. Filter options by character class, class level, character level, ability scores, and other prerequisites.
+4. Show source attribution and implementation status on each option.
+5. If an option is unavailable, explain whether the cause is edition mismatch, a disabled source, a prerequisite, or missing mechanics.
+6. Preserve the exact source/ruleset identifiers on the character so later edits and imports use the same rules.
+7. Never silently migrate a 2014 character to 2024 or the reverse.
+
+## Initial application to the inspected character cases
+
+- **Išthaya:** the Grave Domain must be representable as a subclass from its actual source. Its source should be enabled in the campaign before it appears as selectable content. The edition of the supplied sheet remains unconfirmed, so the import path must ask for confirmation rather than assume 2014.
+- **We’e’ena:** the supplied sheet identifies the 2024 character-sheet version. Her options must be resolved against a 2024 ruleset package, not the current 2014 rules package. A limited import may preserve unsupported fields, but must not claim 2014 mechanical compatibility.
+
+These examples guide schema and tests only. Personal character data and campaign narrative must not be added to the public catalog or test fixtures.
+
+## Implementation boundary
+
+The shared RPG Core package now provides a generic catalog resolver. It deliberately does not ship a complete D&D database or reproduce proprietary book text. The D&D rules packages will supply versioned catalog data and rules implementations independently.
+
+The next implementation steps are:
+
+1. Add versioned source metadata and open-content entries where redistribution is permitted.
+2. Add authorized or user-provided content packages without copying material that cannot be redistributed.
+3. Implement class/subclass/feat/spell/equipment catalogs and their prerequisite evaluators.
+4. Connect the builder UI to the resolver and show reasons for unavailable options.
+5. Add regression tests for each supported edition and source package.
+
+## Acceptance criteria
+
+- An option from another edition can never be selected accidentally.
+- A GM can enable or disable a source per campaign.
+- Prerequisites are evaluated against the character's current class levels, total level, and ability scores.
+- The UI distinguishes metadata availability from implemented mechanics.
+- Source provenance survives character creation, import, export, and later editing.
+- No copyrighted source text is copied into the public repository without a verified right to redistribute it.
