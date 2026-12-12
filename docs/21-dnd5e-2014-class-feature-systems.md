@@ -221,3 +221,8 @@ Still not implemented: a curated beast stat-block catalogue, form-specific attac
 The package now has a typed spell access and slot-eligibility foundation in `src/spellcasting.ts`. It distinguishes known, prepared, spellbook, and always-prepared entries; ordinary spell-slot pools from Pact Magic pools; and the character's current ability to cast spells. It does not yet calculate each class's preparation/known-spell progression or multiclass slot totals. Those values must be resolved by class-specific rules modules before being supplied to the generic cast-eligibility resolver.
 
 A spellbook entry is not automatically a prepared spell. Cantrips do not consume spell slots. A higher-level slot may be selected for a lower-level spell. The resolver only previews eligible pools and never spends resources.
+
+
+### Multiclass slot calculation implementation
+
+The package now includes a data-driven 2014 multiclass Spellcasting slot table resolver. Full, half, and subclass-gated third-caster contributions are calculated separately; ordinary spell slots are not inflated by Pact Magic levels. The resolver returns slot counts by level and does not decide spell access, preparation, or resource expenditure. See `src/multiclass-spell-slots.ts`.
