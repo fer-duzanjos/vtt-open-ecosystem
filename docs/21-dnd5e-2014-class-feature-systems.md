@@ -198,3 +198,19 @@ The D&D 5e (2014) package now includes an initial executable Rage resolver layer
 - Explicit metadata for spellcasting and concentration restrictions while raging.
 
 Automated tests cover the new damage and Strength-roll integrations. This is still a rules resolver, not yet a complete combat action flow: resource expenditure, bonus-action availability, automatic state activation/expiration, and concentration lifecycle integration remain to be connected to the character/combat state.
+
+
+## Implemented Wild Shape form resolver
+
+The D&D 5e (2014) package now exposes `resolveWildShapeForm` in `packages/dnd5e-2014/src/wild-shape-form.ts`.
+
+The resolver:
+- Uses the beast's Strength, Dexterity, and Constitution while retaining the druid's Intelligence, Wisdom, and Charisma.
+- Uses the beast's AC, movement speeds, hit point maximum, senses, and speech capability.
+- Retains character skill and saving throw proficiencies, adding beast proficiencies and selecting the higher applicable proficiency bonus.
+- Explicitly marks spellcasting as unavailable while transformed.
+- Leaves the original character object and original HP pool untouched; the existing Wild Shape HP state remains responsible for damage and reversion.
+
+Tests cover retained mental scores, replaced physical statistics, skill proficiency selection, saving throw proficiency selection, senses, speech, spellcasting restriction, and malformed beast profiles.
+
+Still not implemented: a curated beast stat-block catalogue, form-specific attacks/actions, equipment meld/drop rules, size and carrying capacity, special traits, concentration-check flow, and full character-sheet/token activation lifecycle. The resolver is a rules-domain primitive, not yet a player-facing form picker.
