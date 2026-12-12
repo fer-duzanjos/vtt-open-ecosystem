@@ -1,0 +1,13 @@
+{
+  "name": "VTT Open Ecosystem",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "description": "Read-only companion status panel prototype.",
+  "action": {
+    "title": "VTT Companion",
+    "icon": "/icon.svg",
+    "popover": "/",
+    "height": 520,
+    "width": 360
+  }
+}
