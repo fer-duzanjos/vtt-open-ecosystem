@@ -2,7 +2,7 @@
 
 ## Status and intent
 
-This document establishes mandatory security requirements for the VTT Open Ecosystem. Security is a product requirement, not a final hardening task. The project is developed with AI assistance, so generated code, generated documentation, and suggested dependencies are treated as untrusted proposals that require review and tests.
+This document establishes mandatory security requirements for Encruzilhada. Security is a product requirement, not a final hardening task. The project is developed with AI assistance, so generated code, generated documentation, and suggested dependencies are treated as untrusted proposals that require review and tests.
 
 This is an engineering baseline, not a claim that the repository has undergone a professional penetration test or that the application is currently production-secure.
 

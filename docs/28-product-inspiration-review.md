@@ -60,7 +60,7 @@ The public site presents an integrated desktop tabletop with campaigns, rooms, l
 - P2P/local networking changes connectivity, host availability, privacy, and support requirements; it should be evaluated as an architecture option, not adopted by default.
 - Marketplace and account ecosystems are long-term product commitments, not prerequisites for a useful tabletop.
 
-## Cross-reference: implications for VTT Open Ecosystem
+## Cross-reference: implications for Encruzilhada
 
 | Product area | Inspiration | Potential direction | Priority |
 |---|---|---|---|

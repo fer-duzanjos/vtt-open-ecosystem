@@ -1,7 +1,7 @@
 # Project Vision
 
 ## Purpose
-VTT Open Ecosystem is a modular set of digital tools for tabletop role-playing games, developed along two complementary tracks:
+Encruzilhada (formerly VTT Open Ecosystem) is a modular set of digital tools for tabletop role-playing games, developed along two complementary tracks:
 
 - **Companion track:** tools that support campaigns hosted on an existing VTT platform, using documented and authorized integration mechanisms.
 - **Independent VTT track:** a standalone tabletop with its own campaign, map, token, multiplayer, and game-state capabilities.

@@ -1,6 +1,6 @@
-# VTT Open Ecosystem
+# Encruzilhada
 
-An independent virtual tabletop ecosystem, RPG tools, and a shared D&D 5e (2014) rules engine.
+A virtual tabletop built for one online D&D group, with RPG tools and shared D&D 5e rules packages (2014 and 2024). Formerly named VTT Open Ecosystem.
 
 ## Vision
 
