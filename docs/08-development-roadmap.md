@@ -20,6 +20,8 @@ Deliverable: a tested domain package with documented contracts and no dependency
 Candidate capabilities: character manager, spellbook manager, encounter builder, combat tracker, campaign utilities, and a first authorized adapter or import/export workflow.
 
 ## Phase 3 — Independent VTT MVP
+
+Localization is part of the first usable interface: English, Brazilian Portuguese, and Mexican Spanish (es-MX, tú conjugation) must cover critical gameplay flows from the first public MVP. See [Localization and Language Support](16-localization-and-language-support.md).
 **Goal:** deliver a small but complete, mobile-first tabletop session workflow.
 
 Mobile acceptance is part of this phase, not a later enhancement: responsive/touch map navigation, map-focus mode, local token/overlay visibility toggles, compact character sheets, stable incremental synchronization, and recoverable reconnect/error states are required. See [Mobile-First UX and AI-Assisted Creation](15-mobile-first-and-ai-worldbuilding.md).
