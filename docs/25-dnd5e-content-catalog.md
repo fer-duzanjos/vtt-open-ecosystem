@@ -154,3 +154,10 @@ The 2024 package now validates the three SRD 5.2.1 generation methods before bac
 - **Random generation:** six integer totals from 3 to 18. The package validates the resulting totals; it does not roll dice or verify the underlying four-dice/drop-lowest procedure.
 
 The package also provides a unique assignment of the six generated scores to the six abilities and the standard ability modifier calculation. Background increases remain a separate validation step, so the builder can preserve the order of generation, assignment, and origin adjustments. The reference is the official [SRD 5.2.1 ability-score section](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=21).
+
+
+## Integrated 2024 character-creation validation
+
+The package now exposes a single orchestration function for the implemented level-one creation steps. It validates the selected build, validates the chosen ability-score generation method, assigns the six scores to abilities, validates the background's permitted increases, and returns the resulting ability scores plus the granted Origin feat identifier.
+
+The orchestration preserves the sequence: generated scores are assigned first, then background increases are applied. Invalid earlier steps prevent a final character preview from being returned. This remains a partial character-creation workflow: species traits, class features, proficiencies as mechanics, equipment selection, languages, hit points, spellcasting, and persistence are not included.
