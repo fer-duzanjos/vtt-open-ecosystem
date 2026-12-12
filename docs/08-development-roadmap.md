@@ -20,11 +20,15 @@ Deliverable: a tested domain package with documented contracts and no dependency
 Candidate capabilities: character manager, spellbook manager, encounter builder, combat tracker, campaign utilities, and a first authorized adapter or import/export workflow.
 
 ## Phase 3 — Independent VTT MVP
-**Goal:** deliver a small but complete tabletop session workflow.
+**Goal:** deliver a small but complete, mobile-first tabletop session workflow.
+
+Mobile acceptance is part of this phase, not a later enhancement: responsive/touch map navigation, map-focus mode, local token/overlay visibility toggles, compact character sheets, stable incremental synchronization, and recoverable reconnect/error states are required. See [Mobile-First UX and AI-Assisted Creation](15-mobile-first-and-ai-worldbuilding.md).
 
 Candidate capabilities: campaign/session creation, map upload and display, grid and token placement, basic movement and measurement, player/GM roles, shared session state, chat and dice, and character sheet connection.
 
-## Phase 4 — Advanced VTT
+## Phase 4 — Advanced VTT and Creative Tools
+Add GM worldbuilding workspace, NPC/quest drafting, player character visual studio, image uploads, and optional provider-neutral AI text/image generation. All generated material remains a draft until explicitly approved; role-scoped context must protect GM secrets. AI is optional and usage/cost must be transparent. See [Mobile-First UX and AI-Assisted Creation](15-mobile-first-and-ai-worldbuilding.md).
+
 Fog of war, dynamic lighting and vision, advanced map layers, robust permissions, reconnection resilience, expanded GM tools, and performance optimization.
 
 ## Phase 5 — Ecosystem Integration
