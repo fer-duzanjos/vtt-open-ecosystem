@@ -72,7 +72,9 @@ function validateDeathState(state: DeathSavingThrowState): void {
     throw new RangeError("Invalid death state.");
   }
   if ((state.state === "dead" && state.failures !== 3) ||
-      (state.state === "stable" && state.successes !== 3 && state.failures !== 0) ||\n      (state.state === "conscious" && (state.successes !== 0 || state.failures !== 0)) ||\n      (state.state === "dying" && (state.successes === 3 || state.failures === 3))) {
+      (state.state === "stable" && state.successes !== 3 && state.failures !== 0) ||
+      (state.state === "conscious" && (state.successes !== 0 || state.failures !== 0)) ||
+      (state.state === "dying" && (state.successes === 3 || state.failures === 3))) {
     throw new RangeError("Death state is inconsistent with death saving throw counters.");
   }
 }
