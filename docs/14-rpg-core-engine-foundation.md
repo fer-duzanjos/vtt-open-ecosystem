@@ -100,3 +100,13 @@ The rules package now models death saving throw counters and outcomes:
 - Damage while dying adds one failed save, or two failures if the damage is a critical hit.
 
 The helper validates state transitions and does not roll dice itself; callers provide the resolved d20 result. This keeps randomness in the shared dice/check layer and makes rules outcomes deterministic and testable.
+
+## Generic combat turn state
+
+The system-agnostic RPG Core package now provides a small combat turn state machine:
+- Starts a combat round with a caller-supplied, already-resolved turn order.
+- Advances through eligible combatants and increments the round on wraparound.
+- Allows a combatant to be marked ineligible to take turns and skips them.
+- If the active combatant becomes ineligible, the state advances immediately.
+
+The core does not decide initiative, death, unconsciousness, incapacitation, surprise, or turn order tie-breaks. Ruleset services and the GM resolve those questions and pass the resulting order/eligibility into this generic tracker. The helper is deterministic and contains no UI or platform dependencies.
