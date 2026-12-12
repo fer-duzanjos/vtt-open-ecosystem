@@ -22,3 +22,13 @@ export type {
   Dnd5e2024AbilityIncreases,
   BackgroundSelectionValidation,
 } from "./backgrounds.js";
+
+export {
+  validateDnd5e2024AbilityScoreSet,
+  assignDnd5e2024AbilityScores,
+  getDnd5e2024AbilityModifier,
+} from "./ability-scores.js";
+export type {
+  AbilityScoreGenerationMethod,
+  AbilityScoreSetValidation,
+} from "./ability-scores.js";
