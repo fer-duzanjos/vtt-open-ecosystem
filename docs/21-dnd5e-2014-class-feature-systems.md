@@ -183,3 +183,18 @@ The token should be a projection of canonical state:
 - Wizards of the Coast, Sage Advice Compendium (rules clarifications): https://media.wizards.com/2020/dnd/downloads/SA-Compendium.pdf
 
 These references support the inventory and architectural requirements. They do not grant permission to reproduce non-SRD rule text. Confirm the applicable license before shipping rules content.
+
+
+## Implemented Barbarian Rage resolver coverage
+
+The D&D 5e (2014) package now includes an initial executable Rage resolver layer:
+
+- Progression metadata for uses per long rest, damage bonus, duration, activation action, heavy-armor restriction, and unconsciousness ending.
+- Eligibility check for Rage activation.
+- Turn-end ending check based on hostile attacks or damage taken since the previous turn.
+- Damage bonus resolver limited to melee weapon attacks using Strength.
+- Resistance composition for bludgeoning, piercing, and slashing damage, preserving existing defenses without duplicate entries.
+- Strength ability checks and Strength saving throws gain advantage while raging; an existing disadvantage cancels that advantage.
+- Explicit metadata for spellcasting and concentration restrictions while raging.
+
+Automated tests cover the new damage and Strength-roll integrations. This is still a rules resolver, not yet a complete combat action flow: resource expenditure, bonus-action availability, automatic state activation/expiration, and concentration lifecycle integration remain to be connected to the character/combat state.
