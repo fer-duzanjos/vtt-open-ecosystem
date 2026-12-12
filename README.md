@@ -76,6 +76,9 @@ Implemented packages include `packages/rpg-core/`, `packages/dnd5e-2014/`, `pack
 - [Asset suggestion lifecycle](docs/34-asset-suggestion-lifecycle.md)
 - [Live session runtime](docs/35-live-session-runtime.md)
 
+### Architecture Decision Records
+- [ADR 001 — First deployable vertical-slice architecture (proposed)](docs/adr/001-first-vertical-slice-architecture.md)
+
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
 
