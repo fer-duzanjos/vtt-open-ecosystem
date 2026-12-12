@@ -38,13 +38,19 @@ test("rejects source-derived nodes without passage traceability", () => {
   assert.throws(() => createPreparationGraph(input), /require at least one source passage/);
 });
 
-test("rejects cross-source and stale passage references", () => {
+test("rejects cross-source references and requires explicit stale markers for older passages", () => {
   const input = fixture();
   input.passages[0].sourceId = "other-source";
   assert.throws(() => createPreparationGraph(input), /must reference a source/);
   const stale = fixture();
-  stale.passages[0].sourceVersion = 0;
-  assert.throws(() => createPreparationGraph(stale), /version must match/);
+  stale.sources[0].version = 2;
+  stale.passages[0].sourceVersion = 1;
+  assert.throws(() => createPreparationGraph(stale), /explicitly marked stale/);
+  stale.passages[0].stale = true;
+  assert.equal(createPreparationGraph(stale).passages[0].stale, true);
+  const future = fixture();
+  future.passages[0].sourceVersion = 2;
+  assert.throws(() => createPreparationGraph(future), /future or incorrectly stale/);
 });
 
 test("rejects parent cycles and invalid edge endpoints", () => {
