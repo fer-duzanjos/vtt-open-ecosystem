@@ -28,7 +28,7 @@ function fixture() {
 
 test("creates a valid source-aware preparation graph", () => {
   const graph = createPreparationGraph(fixture());
-  assert.equal(graph.nodes.length, 5);
+  assert.equal(graph.nodes.length, 6);
   assert.equal(graph.sources[0].version, 1);
 });
 
