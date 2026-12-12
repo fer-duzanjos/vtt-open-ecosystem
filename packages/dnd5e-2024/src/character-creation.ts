@@ -25,6 +25,7 @@ export interface Dnd5e2024CharacterCreationInput {
 export interface Dnd5e2024CharacterCreationValidation {
   readonly valid: boolean;
   readonly issues: readonly string[];
+  readonly implementationWarnings: readonly string[];
   readonly abilityScoresBeforeBackground?: Dnd5e2024AbilityScores;
   readonly abilityScoresAfterBackground?: Dnd5e2024AbilityScores;
   readonly grantedOriginFeat?: string;
@@ -41,12 +42,13 @@ export function validateDnd5e2024CharacterCreation(
   const issues: string[] = [];
   const build = validateDnd5e2024CharacterBuild(input.build);
   issues.push(...build.issues.map((issue) => `${issue.field}: ${issue.message}`));
+  const implementationWarnings = build.implementationWarnings;
 
   const generated = validateDnd5e2024AbilityScoreSet(input.generationMethod, input.generatedScores);
   issues.push(...generated.issues);
 
   if (!generated.valid || build.issues.length > 0) {
-    return { valid: false, issues };
+    return { valid: false, issues, implementationWarnings };
   }
 
   let beforeBackground: Dnd5e2024AbilityScores;
@@ -56,6 +58,7 @@ export function validateDnd5e2024CharacterCreation(
     return {
       valid: false,
       issues: [...issues, error instanceof Error ? error.message : "Ability score assignment is invalid."],
+      implementationWarnings,
     };
   }
 
@@ -66,7 +69,7 @@ export function validateDnd5e2024CharacterCreation(
   });
   issues.push(...background.issues);
   if (!background.valid) {
-    return { valid: false, issues, abilityScoresBeforeBackground: beforeBackground };
+    return { valid: false, issues, implementationWarnings, abilityScoresBeforeBackground: beforeBackground };
   }
 
   const afterBackground = { ...beforeBackground };
@@ -77,6 +80,7 @@ export function validateDnd5e2024CharacterCreation(
   return {
     valid: true,
     issues: [],
+    implementationWarnings,
     abilityScoresBeforeBackground: beforeBackground,
     abilityScoresAfterBackground: afterBackground,
     grantedOriginFeat: background.grantedOriginFeat,
