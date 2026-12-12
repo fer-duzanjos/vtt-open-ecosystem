@@ -1,4 +1,17 @@
-import type { CatalogEntry, ContentSource } from "../../rpg-core/src/content-catalog.js";
+type ContentSource = {
+  readonly id: string;
+  readonly name: string;
+  readonly distribution: "open" | "licensed" | "third-party" | "homebrew" | "unknown";
+  readonly rulesetIds: readonly string[];
+};
+type CatalogEntry = {
+  readonly id: string;
+  readonly name: string;
+  readonly type: string;
+  readonly rulesetId: string;
+  readonly sourceId: string;
+  readonly implementation: "implemented" | "metadata-only" | "planned";
+};
 
 export const DND5E_2014_SRD_SOURCE: ContentSource = {
   id: "dnd5e-2014-srd-5-1",
