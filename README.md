@@ -36,7 +36,7 @@ docs/ (including adr/)
 Implemented packages include `packages/rpg-core/`, `packages/dnd5e-2014/`, `packages/dnd5e-2024/`, and the initial pure-domain `packages/session-preparation/`. The read-only companion prototype lives in `apps/companion-owlbear/`.
 
 ## Current status
-**RPG and preparation domain foundations.** The session preparation package validates source registries, passage provenance, hierarchical scene nodes, relationship edges, review status, and player-safe projections. Player projections omit source-document metadata and excerpts. Encounter planning and its runtime lifecycle track objectives, phases, triggers, event history, and explicit GM resolution without assuming victory from hit points. Encounter plans link to outline nodes and reuse existing NPC, creature, location and clue nodes through explicit graph edges. Story route analysis follows explicit clue, scene, alternative-path and player-choice links without enforcing mandatory clues or selecting canon. It is a pure domain package; no file upload/parser, database, AI extraction, or user interface is implemented yet. GitHub Actions builds and tests all domain packages.
+**RPG and preparation domain foundations.** The session preparation package validates source registries, passage provenance, hierarchical scene nodes, relationship edges, review status, and player-safe projections. Player projections omit source-document metadata and excerpts. Encounter planning and its runtime lifecycle track objectives, phases, triggers, event history, and explicit GM resolution without assuming victory from hit points. Encounter plans link to outline nodes and reuse existing NPC, creature, location and clue nodes through explicit graph edges. Story route analysis follows explicit clue, scene, alternative-path and player-choice links without enforcing mandatory clues or selecting canon. Source-linked asset suggestions validate their preparation references, require spatial briefs for tactical maps, and keep approval separate from player visibility. It is a pure domain package; no file upload/parser, database, AI extraction, or user interface is implemented yet. GitHub Actions builds and tests all domain packages.
 
 ## Documentation
 - [Project vision](docs/00-project-vision.md)
@@ -73,6 +73,7 @@ Implemented packages include `packages/rpg-core/`, `packages/dnd5e-2014/`, `pack
 - [Session preparation domain contracts](docs/31-session-preparation-domain-contracts.md)
 - [Encounter linking and story graph](docs/32-encounter-linking-and-story-graph.md)
 - [Story clues, player choices and consequences](docs/33-story-clues-choices-consequences.md)
+- [Asset suggestion lifecycle](docs/34-asset-suggestion-lifecycle.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
