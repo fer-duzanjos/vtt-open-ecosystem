@@ -55,30 +55,27 @@ export function analyzeStoryRoutes(
     }
     const targetRoutes: StoryRoute[] = [];
     let truncated = false;
-    const visit = (currentId: string, nodeIds: string[], edgeIds: string[], visited: Set<string>): void => {
-      if (targetRoutes.length >= maxRoutesPerTarget) {
-        truncated = true;
-        return;
-      }
+    const visit = (currentId: string, nodeIds: string[], edgeIds: string[], visited: Set<string>): boolean => {
       if (currentId === targetId) {
+        if (targetRoutes.length >= maxRoutesPerTarget) {
+          truncated = true;
+          return true;
+        }
         targetRoutes.push({ targetNodeId: targetId, nodeIds: [...nodeIds], edgeIds: [...edgeIds] });
-        return;
+        return false;
       }
       for (const next of adjacency.get(currentId) ?? []) {
         if (visited.has(next.nodeId)) continue;
         visited.add(next.nodeId);
-        visit(next.nodeId, [...nodeIds, next.nodeId], [...edgeIds, next.edge.id], visited);
+        const stop = visit(next.nodeId, [...nodeIds, next.nodeId], [...edgeIds, next.edge.id], visited);
         visited.delete(next.nodeId);
-        if (targetRoutes.length >= maxRoutesPerTarget) {
-          if ((adjacency.get(currentId) ?? []).some((candidate) => !visited.has(candidate.nodeId))) truncated = true;
-          return;
-        }
+        if (stop) return true;
       }
+      return false;
     };
     for (const startId of startNodeIds) {
       if (!nodes.has(startId)) continue;
-      visit(startId, [startId], [], new Set([startId]));
-      if (targetRoutes.length >= maxRoutesPerTarget) break;
+      if (visit(startId, [startId], [], new Set([startId]))) break;
     }
     if (targetRoutes.length === 0) unreachableTargetNodeIds.push(targetId);
     else routes.push(...targetRoutes);
