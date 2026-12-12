@@ -1,0 +1,54 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { analyzeStoryRoutes, createPreparationGraph } from "../dist/index.js";
+
+function graphFixture() {
+  const preparationId = "prep-story";
+  const nodes = [
+    ["start", "scene"], ["clue-a", "clue"], ["clue-b", "clue"],
+    ["choice", "player-prompt"], ["ending-a", "scene"], ["ending-b", "scene"],
+    ["optional", "scene"],
+  ].map(([id, type]) => ({
+    id, preparationId, createdBy: "gm", type, title: id,
+    sourcePassageIds: [], sourceClassification: "gm-authored",
+    reviewStatus: "accepted", visibility: "gm-only",
+  }));
+  const edge = (id, fromNodeId, toNodeId, kind) => ({ id, preparationId, fromNodeId, toNodeId, kind });
+  return createPreparationGraph({
+    preparation: { id: preparationId, createdBy: "gm", title: "Branching story", status: "draft", sourceIds: [] },
+    sources: [], passages: [], nodes,
+    edges: [
+      edge("e1", "start", "clue-a", "reveals"),
+      edge("e2", "start", "clue-b", "reveals"),
+      edge("e3", "clue-a", "choice", "leads-to"),
+      edge("e4", "choice", "ending-a", "results-in"),
+      edge("e5", "choice", "ending-b", "results-in"),
+    ],
+  });
+}
+
+test("finds an authored route through clues and player choices", () => {
+  const result = analyzeStoryRoutes(graphFixture(), ["start"], ["ending-a", "ending-b"]);
+  assert.equal(result.routes.length, 2);
+  assert.deepEqual(result.unreachableTargetNodeIds, []);
+  assert.ok(result.routes.every((route) => route.nodeIds.includes("choice")));
+});
+
+test("reports unreachable optional targets without rejecting the graph", () => {
+  const result = analyzeStoryRoutes(graphFixture(), ["start"], ["optional"]);
+  assert.deepEqual(result.unreachableTargetNodeIds, ["optional"]);
+});
+
+test("treats alternative-to as a two-way route", () => {
+  const graph = graphFixture();
+  const updated = createPreparationGraph({
+    ...graph,
+    edges: [...graph.edges, {
+      id: "alternative", preparationId: "prep-story",
+      fromNodeId: "clue-b", toNodeId: "ending-b", kind: "alternative-to",
+    }],
+  });
+  const result = analyzeStoryRoutes(updated, ["start"], ["ending-b"]);
+  assert.equal(result.routes.length, 1);
+  assert.ok(result.routes[0].nodeIds.includes("clue-b"));
+});
