@@ -48,3 +48,6 @@ export { getWildShapeLimits, canUseWildShapeForm, applyWildShapeDamage, revertWi
 export type { WildShapeLimits, BeastFormCandidate, WildShapeHitPointState, WildShapeDamageResult } from "./wild-shape.js";
 export { getRageProgression, canEnterRage, shouldEndRageAtTurnEnd, getRageDamageBonus, getRageBenefits, getRageDamageDefenses, getRageStrengthRollMode } from "./rage.js";
 export type { RageProgression, RageTurnActivity } from "./rage.js";
+
+export { resolveWildShapeForm } from "./wild-shape-form.js";
+export type { WildShapeCreatureProfile, WildShapeResolvedForm } from "./wild-shape-form.js";
