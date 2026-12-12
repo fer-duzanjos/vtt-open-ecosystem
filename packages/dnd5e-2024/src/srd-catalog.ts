@@ -11,6 +11,7 @@ type CatalogEntry = {
   readonly rulesetId: string;
   readonly sourceId: string;
   readonly implementation: "implemented" | "metadata-only" | "planned";
+  readonly parentClassId?: string;
 };
 
 export const DND5E_2024_SRD_SOURCE: ContentSource = {
@@ -20,13 +21,14 @@ export const DND5E_2024_SRD_SOURCE: ContentSource = {
   rulesetIds: ["dnd5e-2024"],
 };
 
-const entry = (id: string, name: string, type: string): CatalogEntry => ({
+const entry = (id: string, name: string, type: string, parentClassId?: string): CatalogEntry => ({
   id,
   name,
   type,
   rulesetId: "dnd5e-2024",
   sourceId: DND5E_2024_SRD_SOURCE.id,
   implementation: "metadata-only",
+  ...(parentClassId ? { parentClassId } : {}),
 });
 
 /** Names and provenance only; no complete 2024 rules mechanics are implied. */
@@ -52,6 +54,7 @@ export const DND5E_2024_SRD_CATALOG_ENTRIES: readonly CatalogEntry[] = [
     `subclass-${className.toLowerCase()}-${name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
     name,
     "subclass",
+    `class-${className.toLowerCase()}`,
   )),
   ...["Acolyte", "Criminal", "Sage", "Soldier"].map((name) =>
     entry(`background-${name.toLowerCase()}`, name, "background")),
