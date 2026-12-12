@@ -55,6 +55,7 @@ Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packag
 - [Free-first development policy](docs/12-free-first-development.md)
 - [Owlbear prototype validation](docs/13-owlbear-prototype-validation.md)
 - [RPG Core Engine foundation](docs/14-rpg-core-engine-foundation.md)
+- [Mobile-first UX and AI-assisted creation](docs/15-mobile-first-and-ai-worldbuilding.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
