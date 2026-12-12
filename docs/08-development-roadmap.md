@@ -1,0 +1,39 @@
+# Development Roadmap
+
+## Phase 0 — Research & Discovery
+**Goal:** reduce uncertainty and approve the initial architecture and MVP.
+
+Work includes platform inventory and comparison, authorized integration research, UX workflow analysis, initial data model, ruleset and licensing review, MVP requirements, and Architecture Decision Records.
+
+Exit criteria: prioritized requirements, reviewed data model, feasible integration plan, documented licensing constraints, and approved vertical-slice plan.
+
+## Phase 1 — RPG Core Engine
+**Goal:** implement a testable rules foundation.
+
+Initial capabilities: ability scores and modifiers, proficiency bonus, skills and saving throws, dice engine, character data and validation, attack and damage calculations, initiative, basic combat state, and spell slot resources.
+
+Deliverable: a tested domain package with documented contracts and no dependency on a specific UI.
+
+## Phase 2 — VTT Companion
+**Goal:** provide useful tools around existing VTT workflows.
+
+Candidate capabilities: character manager, spellbook manager, encounter builder, combat tracker, campaign utilities, and a first authorized adapter or import/export workflow.
+
+## Phase 3 — Independent VTT MVP
+**Goal:** deliver a small but complete tabletop session workflow.
+
+Candidate capabilities: campaign/session creation, map upload and display, grid and token placement, basic movement and measurement, player/GM roles, shared session state, chat and dice, and character sheet connection.
+
+## Phase 4 — Advanced VTT
+Fog of war, dynamic lighting and vision, advanced map layers, robust permissions, reconnection resilience, expanded GM tools, and performance optimization.
+
+## Phase 5 — Ecosystem Integration
+Additional platform adapters, import/export formats, cross-application workflows, expanded ruleset support, and a community contribution model.
+
+## Initial rules-and-character MVP acceptance criteria
+Character creation and persistence, ability score management, automatic modifiers, skill checks, saving throws, attack rolls, damage application, initiative, combat turn progression, and spell slot tracking.
+
+The rules-and-character MVP is an earlier milestone and should not be confused with the independent VTT MVP.
+
+## Delivery approach
+Build thin vertical slices. Each slice should include domain logic, persistence where needed, a usable interface, automated tests, and documentation. Avoid broad infrastructure before a user workflow requires it.
