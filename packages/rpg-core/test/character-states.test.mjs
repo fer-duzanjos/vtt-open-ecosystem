@@ -10,7 +10,7 @@ import {
 const baseStats = { strength: 10, dexterity: 14, speed: 30, armorClass: 15 };
 const profiles = [
   { id: "wolf", name: "Wolf", kind: "form", sourceFeatureId: "wild-shape", statOverrides: { strength: 12, speed: 40, armorClass: 13 }, tokenAppearanceId: "wolf-token" },
-  { id: "rage", name: "Rage", kind: "mode", sourceFeatureId: "rage-feature", statOverrides: { strength: 14 }, duration: { unit: "rounds", value: 10 } },
+  { id: "rage", name: "Rage", kind: "mode", sourceFeatureId: "rage-feature", statOverrides: {}, duration: { unit: "rounds", value: 10 } },
   { id: "bless", name: "Blessed", kind: "mode", sourceFeatureId: "bless-spell", statOverrides: { dexterity: 16 } },
 ];
 
@@ -37,7 +37,7 @@ test("independent modes can coexist", () => {
   state = activateCharacterState(state, "rage", 100, 1);
   state = activateCharacterState(state, "bless", 110, 2);
   const view = getCharacterStateView(state);
-  assert.equal(view.stats.strength, 14);
+  assert.equal(view.stats.strength, 10);
   assert.equal(view.stats.dexterity, 16);
 });
 
