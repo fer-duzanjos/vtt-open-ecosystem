@@ -1,7 +1,7 @@
 import { getAllAbilityModifiers } from "./ability-scores.js";
 import type { AbilityName, AbilityScores } from "./ability-scores.js";
 import { getProficiencyBonus } from "./proficiency.js";
-import { getSavingThrowModifier, getSkillModifier } from "./skills.js";
+import { SKILL_ABILITIES, getSavingThrowModifier, getSkillModifier } from "./skills.js";
 import type { ProficiencyLevel, SkillName } from "./skills.js";
 
 export interface Dnd5eCharacter {
@@ -42,7 +42,7 @@ export function getCharacterDerivedStats(character: Dnd5eCharacter): CharacterDe
   ) as Record<AbilityName, number>;
 
   const skillModifiers = Object.fromEntries(
-    (Object.keys(character.skillProficiencies) as SkillName[]).map((skill) => [
+    (Object.keys(SKILL_ABILITIES) as SkillName[]).map((skill) => [
       skill,
       getSkillModifier(
         skill,
