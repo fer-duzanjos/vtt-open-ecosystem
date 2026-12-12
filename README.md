@@ -65,6 +65,7 @@ Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packag
 - [Character creation and import pipeline](docs/22-character-creation-and-import-pipeline.md)
 
 - [Application security baseline](docs/23-application-security.md)
+- [In-session learning assistant](docs/24-in-session-learning-assistant.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
