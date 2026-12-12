@@ -1,46 +1,97 @@
-# Story Clues, Player Choices and Consequences
+import type { PreparationEdge, PreparationGraph, PreparationNode } from "./index.js";
 
-**Status:** Implemented as a pure domain analysis helper; no story editor or live player-choice UI is implemented.
+export interface StoryRoute {
+  readonly targetNodeId: string;
+  readonly nodeIds: readonly string[];
+  readonly edgeIds: readonly string[];
+}
 
-## Purpose
+export interface StoryRouteAnalysis {
+  readonly routes: readonly StoryRoute[];
+  readonly unreachableTargetNodeIds: readonly string[];
+  readonly choicesWithoutConsequences: readonly string[];
+}
 
-Represent discoveries, choices, alternate routes and consequences as explicit links in the preparation graph. The model must support multiple ways to reach a discovery or scene. It must not assume a fixed clue count, a mandatory sequence, or a single canonical ending.
+/**
+ * Analyzes explicitly authored story links. This is advisory: unreachable
+ * content may be optional, and the engine never chooses canon or outcomes.
+ *
+ * Route traversal follows reveals, precedes, leads-to and results-in edges.
+ * alternative-to is treated as a symmetric route link. Other relationships
+ * remain metadata and do not silently become navigation requirements.
+ */
+export function analyzeStoryRoutes(
+  graph: PreparationGraph,
+  startNodeIds: readonly string[],
+  targetNodeIds: readonly string[],
+): StoryRouteAnalysis {
+  const nodes = new Map(graph.nodes.map((node) => [node.id, node]));
+  const edgesByFrom = new Map<string, PreparationEdge[]>();
+  const adjacency = new Map<string, Array<{ nodeId: string; edge: PreparationEdge }>>();
+  for (const edge of graph.edges) {
+    if (!nodes.has(edge.fromNodeId) || !nodes.has(edge.toNodeId)) continue;
+    if (["reveals", "precedes", "leads-to", "results-in"].includes(edge.kind)) {
+      add(edge.fromNodeId, { nodeId: edge.toNodeId, edge });
+    } else if (edge.kind === "alternative-to") {
+      add(edge.fromNodeId, { nodeId: edge.toNodeId, edge });
+      add(edge.toNodeId, { nodeId: edge.fromNodeId, edge });
+    }
+    if (edge.kind === "offers-choice" || edge.kind === "results-in") {
+      const list = edgesByFrom.get(edge.fromNodeId) ?? [];
+      list.push(edge);
+      edgesByFrom.set(edge.fromNodeId, list);
+    }
+  }
 
-## Node and edge conventions
+  function add(from: string, item: { nodeId: string; edge: PreparationEdge }): void {
+    const list = adjacency.get(from) ?? [];
+    list.push(item);
+    adjacency.set(from, list);
+  }
 
-Use existing preparation nodes:
-- `clue` for a discovery or piece of evidence;
-- `scene`, `act` or `beat` for story destinations and developments;
-- `player-prompt` for a question or choice presented to the table;
-- `gm-note` for private adjudication and consequences.
+  const routes: StoryRoute[] = [];
+  const unreachableTargetNodeIds: string[] = [];
+  for (const targetId of targetNodeIds) {
+    if (!nodes.has(targetId)) {
+      unreachableTargetNodeIds.push(targetId);
+      continue;
+    }
+    let found: StoryRoute | undefined;
+    for (const startId of startNodeIds) {
+      if (!nodes.has(startId)) continue;
+      const queue: Array<{ id: string; nodeIds: string[]; edgeIds: string[] }> =
+        [{ id: startId, nodeIds: [startId], edgeIds: [] }];
+      const visited = new Set<string>([startId]);
+      for (let cursor = 0; cursor < queue.length && !found; cursor++) {
+        const current = queue[cursor];
+        if (current.id === targetId) {
+          found = { targetNodeId: targetId, nodeIds: current.nodeIds, edgeIds: current.edgeIds };
+          break;
+        }
+        for (const next of adjacency.get(current.id) ?? []) {
+          if (visited.has(next.nodeId)) continue;
+          visited.add(next.nodeId);
+          queue.push({
+            id: next.nodeId,
+            nodeIds: [...current.nodeIds, next.nodeId],
+            edgeIds: [...current.edgeIds, next.edge.id],
+          });
+        }
+      }
+      if (found) break;
+    }
+    if (found) routes.push(found);
+    else unreachableTargetNodeIds.push(targetId);
+  }
 
-Use explicit directional edges:
-- `reveals`: the source node reveals the destination node;
-- `leads-to`: a scene, clue or choice opens a route to the destination;
-- `offers-choice`: a scene offers a player-prompt node;
-- `results-in`: a choice leads to a possible consequence or next scene;
-- `alternative-to`: two nodes are alternate routes; route analysis treats this link as symmetric;
-- `consequence-of`: records a consequence relationship where the GM wants to express dependency rather than navigation;
-- `requires`: an explicit prerequisite, never inferred from order or proximity.
+  const choices = graph.nodes.filter((node) => node.type === "player-prompt");
+  const choiceIds = new Set(choices.map((node) => node.id));
+  const choicesWithoutConsequences = [...choiceIds].filter((id) =>
+    !(edgesByFrom.get(id) ?? []).some((edge) => edge.kind === "results-in"));
 
-A choice can have several `results-in` edges. This records possible outcomes without selecting one automatically. The GM adjudicates what happened and what becomes canon.
+  return { routes, unreachableTargetNodeIds, choicesWithoutConsequences };
+}
 
-## Route analysis
-
-`analyzeStoryRoutes(graph, startNodeIds, targetNodeIds)` returns one shortest explicitly linked route per requested target, plus target IDs with no route. Traversal follows `reveals`, `precedes`, `leads-to`, `results-in` and symmetric `alternative-to` links. It does not traverse every relationship type.
-
-Unreachable targets are advisory diagnostics, not validation failures: optional scenes, secrets and deliberately isolated material are legitimate. The helper does not assert that every target must be reachable, that every clue is necessary, or that one route is better.
-
-Choice/consequence diagnostics are deliberately lightweight and should not be treated as a complete narrative validator. The GM remains responsible for reviewing the intended meaning of links.
-
-## Privacy and provenance
-
-Every node retains the existing source classification, passage references, review status and visibility. Keep private consequences and unrevealed clues GM-only or reveal-controlled. Player projections must continue to remove hidden nodes and all edges that would disclose them. A route analysis is a GM-side preparation aid; do not expose its diagnostics or hidden node IDs to players.
-
-## Explicit non-goals
-
-- No automatic story generation or canon selection.
-- No requirement for a fixed number of clues or endings.
-- No automatic success/failure resolution based on a choice.
-- No assumption that a missing clue blocks progress.
-- No player-facing editor, persistence, multiplayer synchronization or AI extraction in this domain package.
+export function getStoryNode(graph: PreparationGraph, nodeId: string): PreparationNode | undefined {
+  return graph.nodes.find((node) => node.id === nodeId);
+}
