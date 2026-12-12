@@ -11,8 +11,20 @@ export {
   getSavingThrowModifier,
 } from "./skills.js";
 export type { SkillName, ProficiencyLevel } from "./skills.js";
-export { getCharacterDerivedStats } from "./character.js";
-export type { Dnd5eCharacter, CharacterDerivedStats } from "./character.js";
+export {
+  DND5E_CLASSES,
+  getCharacterLevel,
+  validateCharacterCombatStats,
+  getCharacterDerivedStats,
+} from "./character.js";
+export type {
+  Dnd5eClassName,
+  CharacterClassLevel,
+  CharacterHitPoints,
+  CharacterCombatStats,
+  Dnd5eCharacter,
+  CharacterDerivedStats,
+} from "./character.js";
 
 export {
   rollD20Check,
