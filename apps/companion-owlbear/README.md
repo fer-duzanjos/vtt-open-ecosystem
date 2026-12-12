@@ -4,7 +4,7 @@ A minimal, read-only extension prototype for validating the official Owlbear Rod
 
 ## Requirements
 
-- Node.js 20 or newer
+- Node.js 20.19+ or 22.12+
 - npm
 - A free Owlbear Rodeo account for in-platform testing
 
