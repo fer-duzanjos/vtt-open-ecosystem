@@ -14,6 +14,7 @@ function fixture() {
     nodes: [
       { id: "scene-1", preparationId: "prep-1", createdBy: "gm-1", type: "scene", title: "Flooded entrance", sourcePassageIds: ["pass-1"], sourceClassification: "source-explicit", reviewStatus: "accepted", visibility: "player-facing" },
       { id: "secret-1", preparationId: "prep-1", createdBy: "gm-1", type: "gm-note", title: "Hidden passage", sourcePassageIds: ["pass-1"], sourceClassification: "source-normalized", reviewStatus: "suggested", visibility: "gm-only" },
+      { id: "secret-child", preparationId: "prep-1", createdBy: "gm-1", type: "beat", title: "Hidden detail", parentId: "secret-1", sourcePassageIds: ["pass-1"], sourceClassification: "source-normalized", reviewStatus: "suggested", visibility: "player-facing" },
       { id: "reveal-1", preparationId: "prep-1", createdBy: "gm-1", type: "clue", title: "Carved symbol", sourcePassageIds: ["pass-1"], sourceClassification: "source-explicit", reviewStatus: "suggested", visibility: "reveal-controlled" },
       { id: "pc-1", preparationId: "prep-1", createdBy: "gm-1", type: "npc", title: "Character secret", sourcePassageIds: ["pass-1"], sourceClassification: "inferred", reviewStatus: "suggested", visibility: "character-specific", visibleToCharacterIds: ["char-1"] },
       { id: "beat-1", preparationId: "prep-1", createdBy: "gm-1", type: "beat", title: "Enter the shrine", parentId: "scene-1", sourcePassageIds: ["pass-1"], sourceClassification: "source-normalized", reviewStatus: "accepted", visibility: "player-facing" },
@@ -59,6 +60,7 @@ test("player projection excludes GM-only and unrevealed content without leaking 
   const graph = createPreparationGraph(fixture());
   const projected = projectPreparationGraph(graph, { role: "player" });
   assert.deepEqual(projected.nodes.map((node) => node.id).sort(), ["beat-1", "scene-1"]);
+  assert.ok(!projected.nodes.some((node) => node.id === "secret-child"));
   assert.deepEqual(projected.edges.map((edge) => edge.id), ["edge-public"]);
   assert.equal(projected.sources.length, 1);
   const revealed = projectPreparationGraph(graph, { role: "player", revealedNodeIds: ["reveal-1"] });
