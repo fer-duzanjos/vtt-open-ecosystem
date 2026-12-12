@@ -82,6 +82,39 @@ Only after user confirmation should the draft become a canonical character. The 
 
 The import operation must be idempotent within an import session and must not create duplicate features, items, spells or resource pools when retried.
 
+## First real PDF fixtures inspected (2026-12-12)
+
+Two user-provided Roll20 character PDFs were inspected. They establish that the initial importer must support a multi-page, visually formatted character-sheet PDF rather than assuming a simple JSON payload.
+
+### Fixture A — Išthaya
+
+- 18 pages.
+- Page 1 identifies Išthaya as a level 12 Cleric, Grave Domain, Reborn, Hermit; the sheet shows proficiency bonus +4, AC 18, and a spellcasting ability of Wisdom with spell save DC 16 and spell attack bonus +8.
+- Pages 3–4 contain spellcasting, prepared spells, spell slots, appearance, background/personality, equipment, and currency.
+- Pages 5–7 contain defenses, senses, proficiencies, attacks, actions, reactions, and feature descriptions.
+- Later pages continue the spell list and supporting character details.
+- The PDF's visible metadata does not establish a definitive rules edition. The importer must mark edition as unknown until confirmed or reliably detected; class/level alone is not sufficient.
+
+### Fixture B — We’e’ena
+
+- 15 pages.
+- The URL printed on page 1 includes `sheet_shortname=dnd2024byroll20`, providing explicit evidence that this fixture uses the Roll20 2024 sheet.
+- Page 1 identifies We’e’ena as a level 4 Elf Druid, Circle of the Land, Acolyte; it shows Wisdom 20, proficiency bonus +2, AC 14, current/max HP 19/31, speed 35 ft, and passive Perception 17.
+- Pages 3–4 contain spellcasting, spell slots, cantrips/prepared spells, appearance, backstory/personality, languages, equipment, and currency.
+- Pages 5–6 contain defenses, senses, proficiencies, attacks, actions, bonus actions, reactions, and free actions.
+- Page 6 explicitly lists Wild Shape and Dismiss Wild Shape as separate bonus-action entries in this sheet's combat reference.
+- Pages 7 onward contain spell descriptions and further spellcasting details.
+
+### What these samples change
+
+1. PDF support is now a concrete first-import target, but it must be a layout-aware parser with page-aware extraction; the PDFs are not a single flat table.
+2. The importer must detect and preserve sheet version and rules edition independently from character class and level.
+3. The first two fixtures must be separate regression tests. They must not be merged into a single assumed schema.
+4. Preserve source values as imported; do not "correct" apparent inconsistencies during parsing. Report conflicts for review.
+5. The 2024 We’e’ena sheet must not be silently normalized into the 2014 rules package. It needs a distinct ruleset adapter or a safe, explicitly limited import mode that preserves unsupported 2024 features as custom/unresolved data.
+6. The Išthaya fixture's rules edition remains unconfirmed; do not label it 2014 without evidence.
+7. These PDFs contain personal character narrative and campaign details. Use them only for this requested import-format analysis; do not add their contents to public fixtures or repository commits.
+
 ## Canonical data mapping
 
 The first D&D 5e (2014) adapter should investigate these groups:
