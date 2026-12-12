@@ -39,10 +39,13 @@ test("validates phase trigger and objective references", () => {
   assert.throws(() => createEncounterPlan(input), /unknown trigger or objective/);
 });
 
-test("initiative-count events require counts from 1 to 20", () => {
+test("initiative-count events require positive integer counts without assuming a ruleset scale", () => {
   const input = fixture();
-  input.environmentEvents[0].initiativeCount = 21;
-  assert.throws(() => createEncounterPlan(input), /from 1 to 20/);
+  input.environmentEvents[0].initiativeCount = 0;
+  assert.throws(() => createEncounterPlan(input), /positive integer/);
+  const largeScale = fixture();
+  largeScale.environmentEvents[0].initiativeCount = 100;
+  assert.equal(createEncounterPlan(largeScale).environmentEvents[0].initiativeCount, 100);
 });
 
 test("triggered and phase events require valid references", () => {
