@@ -83,3 +83,19 @@ The source registry must distinguish the two fifth-edition rules generations and
 The public repository should use SRD material only with the required attribution and preserve the exact SRD version. The SRD does not include every option from the published books; non-SRD subclasses, feats, spells, species, settings, and other book content must not be assumed freely reproducible. Record source provenance and implementation separately, and use licensed/user-provided references or metadata-only records where appropriate.
 
 These references establish the version and attribution boundaries; they do not provide blanket permission to copy every official book option.
+
+
+## First versioned data package: SRD 5.1
+
+The 2014 package now includes a **metadata-only seed catalog** for the SRD 5.1 character options:
+
+- 12 core classes and the corresponding SRD subclass entries.
+- The SRD's listed player species and subrace/variant entries.
+- Acolyte as the sample background.
+- Grappler as the SRD feat.
+
+This seed is deliberately marked `metadata-only`. It establishes searchable names, categories, ruleset identity, and source provenance; it does not claim complete character-builder mechanics or reproduce full rules text. The SRD itself confirms that only one background and one feat are included, so the builder must not pretend this is a complete 2014 character option library.
+
+The Grave Domain is intentionally absent from this SRD 5.1 seed. It must be represented by a separate catalog record associated with its actual published source and campaign source enablement. It must not be silently attributed to the SRD.
+
+Required attribution for SRD 5.1 is recorded in the source documentation and must accompany any redistributed SRD-derived content. The source record is not permission to copy non-SRD material.
