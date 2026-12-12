@@ -10,7 +10,6 @@ export interface StoryRouteAnalysis {
   readonly routes: readonly StoryRoute[];
   readonly unreachableTargetNodeIds: readonly string[];
   readonly choicesWithoutConsequences: readonly string[];
-  readonly consequencesWithoutChoices: readonly string[];
 }
 
 /**
@@ -85,15 +84,12 @@ export function analyzeStoryRoutes(
     else unreachableTargetNodeIds.push(targetId);
   }
 
-  const choices = graph.nodes.filter((node) => node.type === "player-prompt" || node.title.trim().length > 0 && node.type === "other" && node.body?.includes("[choice]"));
+  const choices = graph.nodes.filter((node) => node.type === "player-prompt");
   const choiceIds = new Set(choices.map((node) => node.id));
-  const consequenceIds = new Set(graph.nodes.filter((node) => node.type === "beat" || node.type === "scene" || node.type === "other").map((node) => node.id));
   const choicesWithoutConsequences = [...choiceIds].filter((id) =>
     !(edgesByFrom.get(id) ?? []).some((edge) => edge.kind === "results-in" && consequenceIds.has(edge.toNodeId)));
-  const consequencesWithoutChoices = [...consequenceIds].filter((id) =>
-    !graph.edges.some((edge) => edge.kind === "results-in" && edge.toNodeId === id && choiceIds.has(edge.fromNodeId)));
 
-  return { routes, unreachableTargetNodeIds, choicesWithoutConsequences, consequencesWithoutChoices };
+  return { routes, unreachableTargetNodeIds, choicesWithoutConsequences };
 }
 
 export function getStoryNode(graph: PreparationGraph, nodeId: string): PreparationNode | undefined {
