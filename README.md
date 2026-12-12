@@ -63,7 +63,6 @@ Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packag
 - [Map-linked environmental effects](docs/20-map-environment-effects.md)
 - [D&D 5e (2014) class feature systems](docs/21-dnd5e-2014-class-feature-systems.md)
 - [Character creation and import pipeline](docs/22-character-creation-and-import-pipeline.md)
-
 - [Application security baseline](docs/23-application-security.md)
 - [In-session learning assistant](docs/24-in-session-learning-assistant.md)
 - [D&D 5e content catalog and character creation](docs/25-dnd5e-content-catalog.md)
@@ -72,6 +71,7 @@ Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packag
 - [Product inspiration review](docs/28-product-inspiration-review.md)
 - [Delivery readiness audit](docs/29-delivery-readiness-audit.md)
 - [Session Preparation Studio and Campaign Calendar](docs/30-session-preparation-studio-and-campaign-calendar.md)
+- [Session preparation domain contracts](docs/31-session-preparation-domain-contracts.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
