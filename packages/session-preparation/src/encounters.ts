@@ -52,6 +52,7 @@ export interface EncounterPhase {
 export interface EncounterPlan {
   readonly id: string;
   readonly preparationId: string;
+  readonly preparationNodeId?: string;
   readonly title: string;
   readonly status: EncounterPlanStatus;
   readonly combatants: readonly EncounterCombatantRef[];
