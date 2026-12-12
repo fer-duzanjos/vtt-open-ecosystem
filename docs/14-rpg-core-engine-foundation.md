@@ -110,3 +110,13 @@ The system-agnostic RPG Core package now provides a small combat turn state mach
 - If the active combatant becomes ineligible, the state advances immediately.
 
 The core does not decide initiative, death, unconsciousness, incapacitation, surprise, or turn order tie-breaks. Ruleset services and the GM resolve those questions and pass the resulting order/eligibility into this generic tracker. The helper is deterministic and contains no UI or platform dependencies.
+
+## D&D 5e (2014): attack roll resolution
+
+The rules package now resolves attack rolls from an explicit attack modifier and target Armor Class:
+- A total equal to or greater than AC hits.
+- A natural 20 on the selected d20 is a critical hit and hits regardless of AC.
+- A natural 1 on the selected d20 is an automatic miss.
+- Advantage and disadvantage are resolved by the shared d20 check helper before the attack outcome is determined.
+
+The helper does not infer an attack modifier from a weapon or character. Weapon properties, proficiency eligibility, ability selection, range, cover, and situational modifiers must be resolved by later character/equipment/combat services. Critical damage dice and damage-type application are also separate follow-up work.
