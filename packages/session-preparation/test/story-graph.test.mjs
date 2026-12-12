@@ -27,10 +27,16 @@ function graphFixture() {
   });
 }
 
-test("finds an authored route through clues and player choices", () => {
-  const result = analyzeStoryRoutes(graphFixture(), ["start"], ["ending-a", "ending-b"]);
-  assert.equal(result.routes.length, 2);
+test("returns alternative authored routes through clues and choices", () => {
+  const base = graphFixture();
+  const graph = createPreparationGraph({
+    ...base,
+    edges: [...base.edges, { id: "e6", preparationId: "prep-story", fromNodeId: "clue-b", toNodeId: "choice", kind: "leads-to" }],
+  });
+  const result = analyzeStoryRoutes(graph, ["start"], ["ending-a", "ending-b"]);
+  assert.equal(result.routes.length, 4);
   assert.deepEqual(result.unreachableTargetNodeIds, []);
+  assert.equal(result.routes.filter((route) => route.targetNodeId === "ending-a").length, 2);
   assert.ok(result.routes.every((route) => route.nodeIds.includes("choice")));
 });
 
@@ -49,6 +55,12 @@ test("treats alternative-to as a two-way route", () => {
     }],
   });
   const result = analyzeStoryRoutes(updated, ["start"], ["ending-b"]);
-  assert.equal(result.routes.length, 1);
-  assert.ok(result.routes[0].nodeIds.includes("clue-b"));
+  assert.equal(result.routes.length, 2);
+  assert.ok(result.routes.some((route) => route.nodeIds.includes("clue-b")));
+});
+
+test("caps route enumeration and validates the cap", () => {
+  const result = analyzeStoryRoutes(graphFixture(), ["start"], ["ending-a", "ending-b"], 1);
+  assert.equal(result.routes.length, 2);
+  assert.throws(() => analyzeStoryRoutes(graphFixture(), ["start"], ["ending-a"], 0), /from 1 to 100/);
 });
