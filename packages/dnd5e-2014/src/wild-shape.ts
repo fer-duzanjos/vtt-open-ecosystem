@@ -35,3 +35,68 @@ export function canUseWildShapeForm(druidLevel: number, beast: BeastFormCandidat
     (limits.canFly || !beast.hasFlyingSpeed) &&
     (limits.canSwim || !beast.hasSwimmingSpeed);
 }
+
+export interface WildShapeHitPointState {
+  readonly originalHitPoints: number;
+  readonly beastCurrentHitPoints: number;
+  readonly beastMaximumHitPoints: number;
+  readonly active: boolean;
+}
+
+export interface WildShapeDamageResult {
+  readonly state: WildShapeHitPointState;
+  readonly damageToBeast: number;
+  readonly excessDamage: number;
+  readonly reverted: boolean;
+  readonly unconscious: boolean;
+}
+
+export function applyWildShapeDamage(
+  state: WildShapeHitPointState,
+  damage: number,
+): WildShapeDamageResult {
+  validateWildShapeHitPoints(state);
+  if (!Number.isSafeInteger(damage) || damage < 0) {
+    throw new RangeError("Damage must be a non-negative integer.");
+  }
+  if (!state.active) throw new RangeError("Wild Shape is not active.");
+  const damageToBeast = Math.min(state.beastCurrentHitPoints, damage);
+  const beastCurrentHitPoints = state.beastCurrentHitPoints - damageToBeast;
+  const excessDamage = damage - damageToBeast;
+  const reverted = beastCurrentHitPoints === 0;
+  const originalHitPoints = reverted
+    ? state.originalHitPoints - excessDamage
+    : state.originalHitPoints;
+  const nextState: WildShapeHitPointState = {
+    ...state,
+    originalHitPoints,
+    beastCurrentHitPoints,
+    active: !reverted,
+  };
+  return {
+    state: nextState,
+    damageToBeast,
+    excessDamage,
+    reverted,
+    unconscious: reverted && originalHitPoints <= 0,
+  };
+}
+
+export function revertWildShape(state: WildShapeHitPointState): WildShapeHitPointState {
+  validateWildShapeHitPoints(state);
+  if (!state.active) throw new RangeError("Wild Shape is not active.");
+  return { ...state, active: false };
+}
+
+function validateWildShapeHitPoints(state: WildShapeHitPointState): void {
+  if (!Number.isSafeInteger(state.originalHitPoints)) {
+    throw new RangeError("Original hit points must be an integer.");
+  }
+  if (!Number.isSafeInteger(state.beastMaximumHitPoints) || state.beastMaximumHitPoints < 1) {
+    throw new RangeError("Beast maximum hit points must be a positive integer.");
+  }
+  if (!Number.isSafeInteger(state.beastCurrentHitPoints) ||
+      state.beastCurrentHitPoints < 0 || state.beastCurrentHitPoints > state.beastMaximumHitPoints) {
+    throw new RangeError("Beast current hit points must be between zero and beast maximum hit points.");
+  }
+}
