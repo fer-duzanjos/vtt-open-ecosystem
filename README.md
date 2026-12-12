@@ -34,10 +34,10 @@ docs/ (including adr/)
 tests/
 ```
 
-The structure is a target architecture; it does not imply that all packages already exist.
+Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packages/dnd5e-2014/`. Other listed directories remain planned.
 
 ## Current status
-**Phase 0 — Research & Discovery.** The current priority is to establish requirements, data boundaries, licensing constraints, and the initial architecture before implementation.
+**Phase 1 — RPG Core Engine (foundation started).** The repository now contains a read-only companion prototype, a system-agnostic dice package, and an initial D&D 5e (2014) calculation package. Automated builds and unit tests are being added incrementally. Live browser validation is still pending.
 
 ## Documentation
 - [Project vision](docs/00-project-vision.md)
