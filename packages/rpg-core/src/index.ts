@@ -40,3 +40,11 @@ export type {
 } from "./scene-environment.js";
 export { createResourceState, spendResource, recoverResource, setResourceMaximum } from "./resources.js";
 export type { ResourceRecovery, ResourcePool, ResourceState } from "./resources.js";
+
+export { projectCharacterStateToToken, applyTokenLocalDisplayPreferences } from "./token-projection.js";
+export type {
+  TokenCondition,
+  CharacterTokenMechanicalState,
+  TokenMechanicalProjection,
+  TokenLocalDisplayPreferences,
+} from "./token-projection.js";
