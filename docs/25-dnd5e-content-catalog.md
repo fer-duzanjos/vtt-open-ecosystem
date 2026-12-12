@@ -70,3 +70,16 @@ The next implementation steps are:
 - The UI distinguishes metadata availability from implemented mechanics.
 - Source provenance survives character creation, import, export, and later editing.
 - No copyrighted source text is copied into the public repository without a verified right to redistribute it.
+
+
+## Official open-content references
+
+The source registry must distinguish the two fifth-edition rules generations and their corresponding open references:
+
+- **SRD 5.1** is the reference for the 2014-era fifth-edition rules. Wizards of the Coast released it under CC-BY-4.0; the exact attribution statement supplied in the document must be followed when using its content. See the [official SRD 5.1 PDF](https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf).
+- **SRD 5.2.1** is based on the 2024 revised rules (also described as 5.5e by the publisher). It is a separate rules reference, not a drop-in replacement for SRD 5.1. See the [official SRD page](https://www.dndbeyond.com/srd) and [SRD 5.2.1 PDF](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf).
+- The publisher's conversion guide identifies renamed, new, revised, and omitted rules between the SRD versions. Do not merge the datasets simply because both are fifth edition: [conversion guide](https://media.dndbeyond.com/compendium-images/srd/guide/converting-to-srd-5.2.1.pdf).
+
+The public repository should use SRD material only with the required attribution and preserve the exact SRD version. The SRD does not include every option from the published books; non-SRD subclasses, feats, spells, species, settings, and other book content must not be assumed freely reproducible. Record source provenance and implementation separately, and use licensed/user-provided references or metadata-only records where appropriate.
+
+These references establish the version and attribution boundaries; they do not provide blanket permission to copy every official book option.
