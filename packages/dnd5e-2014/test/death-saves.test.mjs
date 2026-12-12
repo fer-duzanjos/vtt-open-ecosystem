@@ -22,7 +22,7 @@ test("natural 20 restores one hit point and resets death save counters", () => {
   assert.deepEqual(resolveDeathSavingThrow(
     { successes: 1, failures: 2, state: "dying" }, 20,
   ), {
-    state: { successes: 0, failures: 0, state: "stable" },
+    state: { successes: 0, failures: 0, state: "conscious" },
     outcome: "critical-success",
     regainedHitPoints: 1,
   });
