@@ -118,3 +118,17 @@ The SRD 5.2.1 document provides this required attribution for material derived f
 
 Use the attribution exactly as provided by the source when redistributing SRD-derived material. This metadata-only package currently stores names and provenance, not copied rules text. The SRD 5.2.1 contents and publisher's conversion guide are the source of truth for the version boundary; the two rules packages must remain separate.
 
+## 2024 character-build validation foundation
+
+The 2024 package now includes a first validation boundary for a **single-class character build**. It checks:
+
+- Character identity and level bounds.
+- That the chosen class, species, and background exist in the 2024 SRD metadata catalog and have the expected content types.
+- That a selected subclass belongs to the chosen class.
+- That subclass selection is not made before level 3, and that a subclass is present from level 3 onward in this single-class flow.
+- That selected metadata-only options produce an explicit implementation warning.
+
+This is intentionally not yet a full character creator. It does not calculate ability scores or background ability-score choices, origin feats, equipment, class progression, hit points, proficiencies, spellcasting, or derived statistics. Multiclass creation is also out of scope for this first validator. Those systems need their own version-specific rules data and tests before the build can be treated as rules-complete.
+
+The validator is a guard around selected catalog identities, not a claim that an otherwise valid build is playable with fully automated mechanics.
+
