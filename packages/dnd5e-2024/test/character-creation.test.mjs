@@ -34,6 +34,8 @@ test("validates a complete level-one creation sequence and applies background in
     intelligence: 12, wisdom: 12, charisma: 9,
   });
   assert.equal(result.grantedOriginFeat, "Magic Initiate (Cleric)");
+  assert.equal(result.implementationWarnings.length, 1);
+  assert.match(result.implementationWarnings[0], /metadata-only/);
 });
 
 test("rejects invalid generation before attempting assignment", () => {
