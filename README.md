@@ -79,6 +79,7 @@ Implemented packages include `packages/rpg-core/`, `packages/dnd5e-2014/`, `pack
 - [Asset suggestion lifecycle](docs/34-asset-suggestion-lifecycle.md)
 - [Live session runtime](docs/35-live-session-runtime.md)
 - [Text source ingestion](docs/36-text-source-ingestion.md)
+- [First vertical-slice data and persistence contract](docs/37-first-slice-data-persistence-contract.md)
 - [First vertical slice: database foundation](docs/38-first-slice-database.md)
 
 ### Architecture Decision Records
