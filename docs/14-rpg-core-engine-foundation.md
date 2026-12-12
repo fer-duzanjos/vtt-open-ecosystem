@@ -79,3 +79,13 @@ The character model now stores class levels as separate entries and derives tota
 The optional combat profile stores resolved Armor Class, walking speed, initiative bonus, and hit points. Current, maximum, and temporary hit points remain separate. Maximum HP and AC are stored values rather than guessed calculations: equipment, class features, level-up hit point choices, and effects must be resolved by later domain services.
 
 Initiative is derived from Dexterity modifier plus the explicit initiative bonus. This keeps feature-based bonuses separate from ability scores. The current model intentionally does not yet calculate armor formulas, hit point progression, hit dice, or other movement modes.
+
+## D&D 5e (2014): hit point operations and initiative grouping
+
+The rules package now includes focused operations for:
+- Applying damage to temporary HP first, then current HP, with excess damage reported separately for later death/instant-death rules.
+- Applying healing to current HP up to maximum without changing temporary HP.
+- Replacing temporary HP through an explicit keep-or-replace choice; temporary HP are never added together.
+- Grouping initiative from highest to lowest while preserving tied combatants as a group. An explicit tie-break value can order entries when the table has resolved it.
+
+These helpers deliberately do not implement death saving throws, massive damage, unconsciousness, critical-hit consequences, or the full combat turn state machine. Those require their own rules-specific services and tests. Initiative tie groups are not silently adjudicated by the engine.
