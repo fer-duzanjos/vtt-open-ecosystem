@@ -10,3 +10,15 @@ export type {
   CharacterBuildIssue,
   CharacterBuildValidation,
 } from "./character-build.js";
+
+export {
+  DND5E_2024_BACKGROUNDS,
+  validateDnd5e2024BackgroundSelection,
+} from "./backgrounds.js";
+export type {
+  AbilityScore,
+  Dnd5e2024BackgroundDefinition,
+  Dnd5e2024AbilityScores,
+  Dnd5e2024AbilityIncreases,
+  BackgroundSelectionValidation,
+} from "./backgrounds.js";
