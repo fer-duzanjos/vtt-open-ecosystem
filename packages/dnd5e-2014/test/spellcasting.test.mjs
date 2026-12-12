@@ -45,3 +45,25 @@ test("prevents casting when character state disallows spellcasting", () => {
 test("rejects invalid slot pool values", () => {
   assert.throws(() => validateSpellcastingState({ ...base, slotPools: [{ id: "bad", kind: "spell-slot", slotLevel: 0, current: 1, maximum: 1 }] }));
 });
+
+
+test("supports a distinct Pact Magic resource pool", () => {
+  const state = {
+    canCastSpells: true,
+    spells: [{ spellId: "hex", name: "Hex", spellLevel: 1, access: "known" }],
+    slotPools: [{ id: "pact-2", kind: "pact-magic", slotLevel: 2, current: 2, maximum: 2 }],
+  };
+  const result = resolveSpellCast({ state, spellId: "hex" });
+  assert.equal(result.status, "available");
+  assert.deepEqual(result.eligibleSlotLevels, [2]);
+  assert.deepEqual(result.eligiblePoolIds, ["pact-2"]);
+});
+
+test("supports always-prepared spells without treating spellbook entries as prepared", () => {
+  const state = {
+    canCastSpells: true,
+    spells: [{ spellId: "bless", name: "Bless", spellLevel: 1, access: "always-prepared" }],
+    slotPools: [{ id: "slot-1", kind: "spell-slot", slotLevel: 1, current: 1, maximum: 1 }],
+  };
+  assert.equal(resolveSpellCast({ state, spellId: "bless" }).status, "available");
+});
