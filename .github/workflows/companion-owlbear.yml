@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "apps/companion-owlbear/**"
+      - "packages/rpg-core/**"
+      - "packages/dnd5e-2014/**"
       - ".github/workflows/companion-owlbear.yml"
   pull_request:
     paths:
@@ -30,3 +32,25 @@ jobs:
       - name: Build extension
         working-directory: apps/companion-owlbear
         run: npm run build
+
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install RPG Core dependencies
+        working-directory: packages/rpg-core
+        run: npm install --no-audit --no-fund
+      - name: Test RPG Core
+        working-directory: packages/rpg-core
+        run: npm test
+      - name: Install D&D 5e rules package dependencies
+        working-directory: packages/dnd5e-2014
+        run: npm install --no-audit --no-fund
+      - name: Test D&D 5e 2014 rules package
+        working-directory: packages/dnd5e-2014
+        run: npm test
