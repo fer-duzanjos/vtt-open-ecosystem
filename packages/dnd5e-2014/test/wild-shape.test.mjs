@@ -55,3 +55,12 @@ test("rejects invalid druid levels, beast challenge ratings, and damage", () => 
   assert.throws(() => canUseWildShapeForm(2, { challengeRating: -1, hasFlyingSpeed: false, hasSwimmingSpeed: false }), RangeError);
   assert.throws(() => applyWildShapeDamage({ originalHitPoints: 10, beastCurrentHitPoints: 5, beastMaximumHitPoints: 10, active: true }, -1), RangeError);
 });
+
+test("rejects an active Wild Shape form with zero hit points", () => {
+  assert.throws(() => revertWildShape({
+    originalHitPoints: 12,
+    beastCurrentHitPoints: 0,
+    beastMaximumHitPoints: 11,
+    active: true,
+  }), /active Wild Shape form must have at least 1 hit point/);
+});
