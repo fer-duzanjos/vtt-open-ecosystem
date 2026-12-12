@@ -95,3 +95,12 @@ Use stable IDs and explicit relationship types. Avoid storing all world structur
 - Whether worlds are reusable across campaigns in the first public release or initially campaign-scoped.
 - Whether the first visual editor is a graph, nested directory, map-linked index, or a combination.
 - Whether player affiliations require GM approval by default or follow campaign-level configurable rules.
+## Domain-contract implementation status
+
+The first platform-neutral contract is now implemented in `packages/rpg-core/src/world-entities.ts`:
+- Typed world entities (locations, organizations, people, cultures), directional relationships, and character-world links.
+- Validation for stable unique IDs, world ownership, relationship endpoints, allowed relationship/status values, character-specific visibility, and ISO date ranges.
+- A player-view projection filters GM-only content and relationships whose endpoints are not visible; character links are scoped to the viewer's character.
+- Character links support proposed, approved, rejected, and historical states. This models the approval lifecycle but does not implement workflow, persistence, authentication, or authorization.
+
+The visibility projection is a domain-level filter, not a security boundary. A future server must enforce permissions independently and must never send unauthorized canon to clients. Rumors are modeled as player-visible content with an explicit rumor status/visibility; campaigns may need finer-grained audience rules later.
