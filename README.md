@@ -1,2 +1,58 @@
-# vtt-open-ecosystem
-Independent virtual tabletop ecosystem, RPG tools and D&amp;D 5e rules engine.
+# VTT Open Ecosystem
+
+An independent virtual tabletop ecosystem, RPG tools, and a shared D&D 5e (2014) rules engine.
+
+## Vision
+
+Build companion tools for existing virtual tabletop platforms through documented and authorized integration mechanisms, alongside an independent VTT. Both tracks share a common rules engine and domain model so rules are implemented once and exposed through multiple interfaces and adapters.
+
+## Project principles
+- Independent implementation based on documented requirements and authorized interfaces.
+- Shared core: avoid duplicating rules across applications.
+- Modular architecture: separate rules, persistence, integrations, and user interfaces.
+- Interoperability through documented APIs, official SDKs, authorized scripts, and portable import/export.
+- English-language documentation and clear contribution practices.
+- Initial ruleset: D&D 5e (2014), subject to licensing review.
+
+## Planned components
+| Component | Purpose |
+|---|---|
+| RPG Core Engine | Rules, dice, characters, combat, spells, conditions, and inventory |
+| VTT Companion | Campaign, character, spell, and encounter utilities |
+| Independent VTT | Maps, tokens, multiplayer, fog of war, lighting, chat, and dice |
+| Shared Data Layer | Common models and synchronization contracts |
+
+## Proposed technology
+Candidate stack: TypeScript, React, Node.js/NestJS, PostgreSQL, Prisma, Socket.IO, PixiJS, Vitest, and Playwright. These choices remain proposals until validated and recorded as architecture decisions.
+
+## Repository structure
+```text
+apps/ (companion, vtt-web, api, admin)
+packages/ (rpg-core, dnd5e-2014, character, combat, dice, inventory, spells, maps, shared, adapters)
+database/
+docs/ (including adr/)
+tests/
+```
+
+The structure is a target architecture; it does not imply that all packages already exist.
+
+## Current status
+**Phase 0 — Research & Discovery.** The current priority is to establish requirements, data boundaries, licensing constraints, and the initial architecture before implementation.
+
+## Documentation
+- [Project vision](docs/00-project-vision.md)
+- [Research plan](docs/01-research-plan.md)
+- [Platform analysis](docs/02-platform-analysis.md)
+- [Architecture](docs/03-architecture.md)
+- [Initial data model](docs/04-data-model.md)
+- [D&D 5e (2014) rules scope](docs/05-dnd5e-2014-rules.md)
+- [Integration strategy](docs/06-integration-strategy.md)
+- [Licensing](docs/07-licensing.md)
+- [Development roadmap](docs/08-development-roadmap.md)
+- [Glossary](docs/09-glossary.md)
+
+## Contributing
+Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
+
+## Disclaimer
+This is an independent project. Third-party platform names, trademarks, APIs, SDKs, rules references, and other materials remain the property of their respective owners and are subject to their own terms and licenses.
