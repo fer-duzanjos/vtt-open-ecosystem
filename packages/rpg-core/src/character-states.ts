@@ -116,8 +116,19 @@ export function getCharacterStateView<TStats extends object>(
 }
 
 function validateProfile<TStats extends object>(profile: CharacterStateProfile<TStats>): void {
-  if (!profile.id.trim() || !profile.name.trim() || !profile.sourceFeatureId.trim()) {
+  if (typeof profile.id !== "string" || typeof profile.name !== "string" ||
+      typeof profile.sourceFeatureId !== "string" ||
+      !profile.id.trim() || !profile.name.trim() || !profile.sourceFeatureId.trim()) {
     throw new RangeError("Character state profile requires id, name, and source feature.");
+  }
+  if (profile.kind !== "form" && profile.kind !== "mode") {
+    throw new RangeError("Character state kind is invalid.");
+  }
+  const forbiddenKeys = new Set(["__proto__", "prototype", "constructor"]);
+  for (const key of Object.keys(profile.statOverrides)) {
+    if (forbiddenKeys.has(key)) {
+      throw new RangeError("Character state contains a forbidden stat key.");
+    }
   }
   if (profile.duration) {
     if (profile.duration.unit !== "until-ended" &&
