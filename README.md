@@ -18,6 +18,7 @@ Build companion tools for existing virtual tabletop platforms through documented
 | Component | Purpose |
 |---|---|
 | RPG Core Engine | Rules, dice, characters, combat, spells, conditions, and inventory |
+| Session Preparation | Source-aware adventure preparation, scene graph, visibility and review contracts |
 | VTT Companion | Campaign, character, spell, and encounter utilities |
 | Independent VTT | Maps, tokens, multiplayer, fog of war, lighting, chat, and dice |
 | Shared Data Layer | Common models and synchronization contracts |
@@ -28,16 +29,14 @@ Candidate stack: TypeScript, React, Node.js/NestJS, PostgreSQL, Prisma, Socket.I
 ## Repository structure
 ```text
 apps/ (companion, vtt-web, api, admin)
-packages/ (rpg-core, dnd5e-2014, character, combat, dice, inventory, spells, maps, shared, adapters)
-database/
+packages/ (rpg-core, session-preparation, dnd5e-2014, dnd5e-2024, adapters, ...)
 docs/ (including adr/)
-tests/
 ```
 
-Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packages/dnd5e-2014/`. Other listed directories remain planned.
+Implemented packages include `packages/rpg-core/`, `packages/dnd5e-2014/`, `packages/dnd5e-2024/`, and the initial pure-domain `packages/session-preparation/`. The read-only companion prototype lives in `apps/companion-owlbear/`.
 
 ## Current status
-**Phase 1 — RPG Core Engine (foundation started).** The repository now contains a read-only companion prototype, a system-agnostic dice package, and an initial D&D 5e (2014) calculation package. Automated builds and unit tests are being added incrementally. Live browser validation is still pending.
+**RPG and preparation domain foundations.** The session preparation package now validates source registries, passage provenance, hierarchical scene nodes, relationship edges, review status, and player-safe projections. It is a pure domain package; no file upload/parser, database, AI extraction, or user interface is implemented yet. GitHub Actions builds and tests all domain packages.
 
 ## Documentation
 - [Project vision](docs/00-project-vision.md)
