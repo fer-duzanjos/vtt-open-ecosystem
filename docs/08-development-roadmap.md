@@ -8,6 +8,8 @@ Work includes platform inventory and comparison, authorized integration research
 Exit criteria: prioritized requirements, reviewed data model, feasible integration plan, documented licensing constraints, and approved vertical-slice plan.
 
 ## Phase 1 — RPG Core Engine
+**Status:** Foundation implemented incrementally; the current RPG Core, D&D 5e (2014), and D&D 5e (2024) package suites pass in GitHub Actions. This phase is not equivalent to exhaustive rules coverage or a user-facing character application.
+
 **Goal:** implement a testable rules foundation.
 
 Initial capabilities: ability scores and modifiers, proficiency bonus, skills and saving throws, dice engine, character data and validation, attack and damage calculations, initiative, basic combat state, and spell slot resources.
@@ -15,11 +17,14 @@ Initial capabilities: ability scores and modifiers, proficiency bonus, skills an
 Deliverable: a tested domain package with documented contracts and no dependency on a specific UI.
 
 ## Phase 2 — VTT Companion
+**Status:** Read-only Owlbear extension prototype builds in CI. Live in-room validation and the planned character, spellbook, encounter, and combat utilities are not complete.
+
 **Goal:** provide useful tools around existing VTT workflows.
 
 Candidate capabilities: character manager, spellbook manager, encounter builder, combat tracker, campaign utilities, and a first authorized adapter or import/export workflow.
 
 ## Phase 3 — Independent VTT MVP
+**Status:** Requirements and domain foundations documented; no usable standalone tabletop workflow or production backend has been implemented yet.
 
 Localization is part of the first usable interface: English, Brazilian Portuguese, and Mexican Spanish (es-MX, tú conjugation) must cover critical gameplay flows from the first public MVP. See [Localization and Language Support](16-localization-and-language-support.md).
 **Goal:** deliver a small but complete, mobile-first tabletop session workflow.
@@ -43,3 +48,6 @@ The rules-and-character MVP is an earlier milestone and should not be confused w
 
 ## Delivery approach
 Build thin vertical slices. Each slice should include domain logic, persistence where needed, a usable interface, automated tests, and documentation. Avoid broad infrastructure before a user workflow requires it.
+
+## Current delivery snapshot
+See [Delivery Readiness Audit](29-delivery-readiness-audit.md) for the verified capability inventory, CI evidence, release gates, and outstanding validation limits. Do not mark the independent VTT MVP complete until its end-to-end campaign-to-live-session flow works on desktop and mobile.
