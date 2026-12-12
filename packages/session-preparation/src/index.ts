@@ -146,8 +146,10 @@ export function createPreparationGraph(input: CreatePreparationGraphInput): Prep
       throw new RangeError("Source passage must reference a source in this preparation.");
     }
     const source = sources.find((item) => item.id === passage.sourceId)!;
-    if (passage.sourceVersion !== source.version) {
-      throw new RangeError("Source passage version must match its source version.");
+    if (passage.sourceVersion > source.version ||
+        (passage.sourceVersion < source.version && passage.stale !== true) ||
+        (passage.sourceVersion === source.version && passage.stale === true)) {
+      throw new RangeError("Older source passages must be explicitly marked stale; future or incorrectly stale versions are invalid.");
     }
     validateLocator(passage.locator);
   }
