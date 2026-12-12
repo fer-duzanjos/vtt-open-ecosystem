@@ -288,3 +288,5 @@ function oneOf<T extends string>(value: string, choices: readonly T[], label: st
 
 export * from "./encounters.js";
 export * from "./encounter-runtime.js";
+
+export * from "./bundle.js";
