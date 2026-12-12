@@ -129,3 +129,18 @@ The assistant must be character-aware, not merely rules-aware. It must never pre
 - A feature unlocked at a later level is not shown as currently usable before that level.
 - A learned feature with depleted uses is identified as owned but unavailable, not as unlearned.
 - Generic rules explanations may explain what a bonus action is, but must explicitly distinguish the concept from the character's available options.
+
+
+## First rules-domain implementation
+
+The D&D 5e (2014) package now includes `resolveCharacterOptions` in `packages/dnd5e-2014/src/character-options.ts`.
+
+It resolves explicitly acquired character options against class/character-level requirements, current temporary restrictions, and resource-pool availability. Each option is classified as:
+- `available`: eligible to be suggested now;
+- `resource-depleted`: acquired, but its required resource has no uses remaining;
+- `temporarily-unavailable`: acquired, but a supplied current restriction prevents use or required resource data is unavailable;
+- `not-unlocked`: not acquired or its level prerequisite has not been met.
+
+The resolver builds action-cost groups only from currently available options. Empty groups are omitted, so the UI must not show an empty bonus-action or reaction section. Generic rules education can still explain what those action categories mean, but turn recommendations must be based on this resolved character-specific list.
+
+This is a foundational resolver, not yet a complete feature catalogue or a full encounter-state evaluator. The caller must supply the acquired options and reliable current restrictions/resources; the resolver deliberately does not infer class features from class name alone.
