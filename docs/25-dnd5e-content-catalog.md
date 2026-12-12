@@ -164,3 +164,10 @@ The orchestration preserves the sequence: generated scores are assigned first, t
 
 
 The integrated creation validator also carries implementation warnings from the selected catalog entries through to the final validation result. A valid selection of metadata-only content is not presented as fully implemented: consumers receive the warning alongside the computed ability-score preview.
+
+
+## 2024 language selection
+
+The 2024 package now catalogs the SRD 5.2.1 Standard Languages and Rare Languages as separate sets. The origin-selection validator grants Common automatically and requires exactly two distinct additional choices from the Standard Languages table. It rejects duplicate choices, Common as an additional choice, and Rare Languages in this basic origin-selection step. Languages granted by class features or other specific rules must be added through their own feature-grant path rather than bypassing this validator.
+
+The standard and rare language lists follow the official [SRD 5.2.1 Character Creation language tables](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=20). Primordial is represented as one language identifier; its Aquan, Auran, Ignan, and Terran dialects are mutually intelligible according to the SRD.
