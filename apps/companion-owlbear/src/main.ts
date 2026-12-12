@@ -1,11 +1,13 @@
 import OBR from "@owlbear-rodeo/sdk";
 import "./style.css";
 
-const app = document.querySelector<HTMLDivElement>("#app");
+const appElement = document.querySelector<HTMLDivElement>("#app");
 
-if (!app) {
+if (!appElement) {
   throw new Error("Application root #app was not found.");
 }
+
+const app = appElement;
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => ({
