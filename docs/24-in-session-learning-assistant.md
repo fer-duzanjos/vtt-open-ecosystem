@@ -108,3 +108,24 @@ Never include GM-only notes, unrevealed NPC motives, hidden traps, secret map ar
 - It never executes a game action or spends a resource without explicit player confirmation.
 - It labels uncertainty and routes ambiguous rulings to the GM.
 - Core explanations remain available when AI is disabled.
+
+
+## Character-specific eligibility and progressive feature unlocks
+
+The assistant must be character-aware, not merely rules-aware. It must never present a generic action-economy option as something the player can use unless the character actually has a legal way to take it.
+
+- Derive available actions from the character's current class levels, features, subclass, feats, equipped items, active states, resources, conditions, and the current ruleset.
+- Show the bonus-action section only when the character has at least one currently available bonus-action option. If there are no eligible options, omit the section rather than implying that a bonus action is a mandatory or automatically granted ability.
+- Apply the same rule to reactions, special movement modes, extra attacks, spellcasting options, and limited-use features: show only options the character has actually acquired and can currently use.
+- Distinguish **not yet learned/unlocked** from **learned but currently unavailable** (for example, resource depleted, condition prevents use, wrong timing, or prerequisite not met).
+- Use class and character progression metadata to unlock future options at the correct level. A feature preview may explain what the character can gain later, but it must be clearly separated from the current-turn action list.
+- When the player asks "Do I have a bonus action?", answer from their current feature and spell data. Do not infer that every character automatically has a specific bonus-action ability just because the action economy includes that category.
+- If the character sheet or feature data is incomplete, say that the assistant cannot verify the option; do not fabricate an ability.
+
+### Acceptance tests for character-aware suggestions
+
+- A character with no acquired bonus-action feature or eligible bonus-action spell receives no suggested bonus-action action.
+- A character with a bonus-action feature sees that option only when its prerequisites and resource conditions are satisfied.
+- A feature unlocked at a later level is not shown as currently usable before that level.
+- A learned feature with depleted uses is identified as owned but unavailable, not as unlearned.
+- Generic rules explanations may explain what a bonus action is, but must explicitly distinguish the concept from the character's available options.
