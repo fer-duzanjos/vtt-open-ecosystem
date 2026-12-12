@@ -294,3 +294,5 @@ export * from "./encounter-runtime.js";
 export * from "./bundle.js";
 
 export * from "./story-graph.js";
+
+export * from "./assets.js";
