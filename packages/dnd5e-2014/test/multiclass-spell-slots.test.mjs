@@ -47,3 +47,18 @@ test("rejects duplicate classes and invalid levels", () => {
   ]));
   assert.throws(() => getMulticlassSpellSlotProgression([{ className: "wizard", classLevel: 0, progression: "full" }]));
 });
+
+test("supports the artificer's rounded-up multiclass contribution", () => {
+  const result = getMulticlassSpellSlotProgression([
+    { className: "artificer", classLevel: 1, progression: "half-rounded-up" },
+  ]);
+  assert.equal(result.effectiveCasterLevel, 1);
+  assert.deepEqual(result.slotsByLevel, [2]);
+});
+
+test("rejects a multiclass effective caster level above 20 instead of silently clamping", () => {
+  assert.throws(() => getMulticlassSpellSlotProgression([
+    { className: "wizard", classLevel: 20, progression: "full" },
+    { className: "cleric", classLevel: 1, progression: "full" },
+  ]));
+});
