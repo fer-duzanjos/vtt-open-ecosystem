@@ -143,7 +143,7 @@ function validateCatalog(catalog: ContentCatalog): void {
     if (!source.id.trim() || !source.name.trim() || sources.has(source.id) ||
         !Array.isArray(source.rulesetIds) || source.rulesetIds.length === 0 ||
         new Set(source.rulesetIds).size !== source.rulesetIds.length ||
-        source.rulesetIds.some((id) => typeof id !== "string" || !id.trim()) ||
+        source.rulesetIds.some((id: string) => typeof id !== "string" || !id.trim()) ||
         !["open", "licensed", "third-party", "homebrew", "unknown"].includes(source.distribution)) {
       throw new RangeError("Content sources require unique ids, names, and supported ruleset ids.");
     }
