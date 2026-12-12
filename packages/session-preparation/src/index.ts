@@ -91,6 +91,14 @@ export interface PreparationViewer {
   readonly revealedNodeIds?: readonly string[];
 }
 
+export interface PlayerPreparationNode extends Omit<PreparationNode, "sourcePassageIds" | "sourceClassification"> {}
+
+export interface PlayerPreparationProjection {
+  readonly preparation: Omit<SessionPreparation, "sourceIds">;
+  readonly nodes: readonly PlayerPreparationNode[];
+  readonly edges: readonly PreparationEdge[];
+}
+
 export function createPreparationGraph(input: CreatePreparationGraphInput): PreparationGraph {
   const preparation = { ...input.preparation, sourceIds: [...input.preparation.sourceIds] };
   requireText(preparation.id, "Preparation id");
@@ -174,7 +182,7 @@ export function createPreparationGraph(input: CreatePreparationGraphInput): Prep
   return { preparation, sources, passages, nodes, edges };
 }
 
-export function projectPreparationGraph(graph: PreparationGraph, viewer: PreparationViewer): PreparationGraph {
+export function projectPreparationGraph(graph: PreparationGraph, viewer: PreparationViewer): PreparationGraph | PlayerPreparationProjection {
   if (viewer.role === "gm") return graph;
   const revealed = new Set(viewer.revealedNodeIds ?? []);
   const visible = (node: PreparationNode): boolean => {
@@ -196,15 +204,11 @@ export function projectPreparationGraph(graph: PreparationGraph, viewer: Prepara
     return true;
   });
   const visibleIds = new Set(nodes.map((node) => node.id));
-  const passagesUsed = new Set(nodes.flatMap((node) => node.sourcePassageIds));
-  const passages = graph.passages.filter((passage) => passagesUsed.has(passage.id));
-  const sourceIdsUsed = new Set(passages.map((passage) => passage.sourceId));
-  const sources = graph.sources.filter((source) => sourceIdsUsed.has(source.id));
+  // Player projections deliberately omit source names, excerpts, fingerprints and provenance.
+  // Those records can reveal GM-only document contents even when their linked node is public.
   return {
-    preparation: { ...graph.preparation, sourceIds: graph.preparation.sourceIds.filter((id) => sourceIdsUsed.has(id)) },
-    sources,
-    passages,
-    nodes,
+    preparation: (({ sourceIds: _sourceIds, ...metadata }) => metadata)(graph.preparation),
+    nodes: nodes.map(({ sourcePassageIds: _passageIds, sourceClassification: _classification, ...node }) => node),
     edges: graph.edges.filter((edge) => visibleIds.has(edge.fromNodeId) && visibleIds.has(edge.toNodeId)),
   };
 }
@@ -283,3 +287,4 @@ function oneOf<T extends string>(value: string, choices: readonly T[], label: st
 }
 
 export * from "./encounters.js";
+export * from "./encounter-runtime.js";
