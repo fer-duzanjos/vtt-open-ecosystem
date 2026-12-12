@@ -10,6 +10,8 @@ on:
   pull_request:
     paths:
       - "apps/companion-owlbear/**"
+      - "packages/rpg-core/**"
+      - "packages/dnd5e-2014/**"
       - ".github/workflows/companion-owlbear.yml"
   workflow_dispatch:
 
