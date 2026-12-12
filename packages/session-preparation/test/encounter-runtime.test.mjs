@@ -19,7 +19,7 @@ function plan() {
     objectives: [{ id: "rescue", kind: "protect-ally", description: "Rescue the captive", optional: false, successCondition: "Captive is safe" }],
     triggers: [{ id: "ritual", kind: "gm-declared", description: "GM declares ritual unstable", targetPhaseId: "final" }],
     phases: [{ id: "final", name: "Final phase", entryCondition: "Ritual destabilizes", triggerIds: ["ritual"], objectiveIds: ["rescue"] }],
-    environmentEvents: [],
+    environmentEvents: [{ id: "pulse", timing: "round-start", description: "The orbs pulse." }],
   });
 }
 const stamp = "2026-12-12T12:00:00.000Z";
@@ -76,4 +76,8 @@ test("advances rounds explicitly and records scheduled environment events", () =
   const nextRound = advanceEncounterRound(p, started, 1, evt("e2"));
   assert.equal(nextRound.currentRound, 2);
   assert.throws(() => recordEncounterEnvironmentEvent(p, nextRound, "missing", 2, evt("e3")), /not found/);
+  const recorded = recordEncounterEnvironmentEvent(p, nextRound, "pulse", 2, evt("e4"));
+  assert.equal(recorded.eventLog.at(-1).kind, "environment-event-recorded");
+  assert.equal(recorded.eventLog.at(-1).recordId, "pulse");
+  assert.throws(() => recordEncounterEnvironmentEvent(p, recorded, "pulse", 3, evt("e5")), /already been recorded/);
 });
