@@ -161,3 +161,6 @@ The package also provides a unique assignment of the six generated scores to the
 The package now exposes a single orchestration function for the implemented level-one creation steps. It validates the selected build, validates the chosen ability-score generation method, assigns the six scores to abilities, validates the background's permitted increases, and returns the resulting ability scores plus the granted Origin feat identifier.
 
 The orchestration preserves the sequence: generated scores are assigned first, then background increases are applied. Invalid earlier steps prevent a final character preview from being returned. This remains a partial character-creation workflow: species traits, class features, proficiencies as mechanics, equipment selection, languages, hit points, spellcasting, and persistence are not included.
+
+
+The integrated creation validator also carries implementation warnings from the selected catalog entries through to the final validation result. A valid selection of metadata-only content is not presented as fully implemented: consumers receive the warning alongside the computed ability-score preview.
