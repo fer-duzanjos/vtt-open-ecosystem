@@ -23,7 +23,7 @@ function render(title: string, rows: Array<[string, string]>, note: string) {
   app.innerHTML = `
     <section class="panel">
       <header class="header">
-        <div class="eyebrow">VTT OPEN ECOSYSTEM</div>
+        <div class="eyebrow">ENCRUZILHADA</div>
         <h1>${escapeHtml(title)}</h1>
       </header>
       <dl class="status-list">
