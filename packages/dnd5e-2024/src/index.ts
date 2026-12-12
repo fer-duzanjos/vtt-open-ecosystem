@@ -35,3 +35,14 @@ export type {
 
 export { validateDnd5e2024CharacterCreation } from "./character-creation.js";
 export type { Dnd5e2024CharacterCreationInput, Dnd5e2024CharacterCreationValidation } from "./character-creation.js";
+
+export {
+  DND5E_2024_STANDARD_LANGUAGES,
+  DND5E_2024_RARE_LANGUAGES,
+  validateDnd5e2024LanguageSelection,
+} from "./languages.js";
+export type {
+  Dnd5e2024StandardLanguage,
+  Dnd5e2024RareLanguage,
+  Dnd5e2024LanguageSelection,
+} from "./languages.js";
