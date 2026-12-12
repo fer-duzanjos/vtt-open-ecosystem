@@ -132,3 +132,14 @@ This is intentionally not yet a full character creator. It does not calculate ab
 
 The validator is a guard around selected catalog identities, not a claim that an otherwise valid build is playable with fully automated mechanics.
 
+
+
+## 2024 background origin-selection validation
+
+The 2024 package now records the four SRD 5.2.1 backgrounds' eligible ability scores, fixed Origin feat, two skill proficiencies, and tool proficiency as metadata. It also validates the background ability-score increase pattern:
+
+- Increase one eligible score by 2 and a different eligible score by 1; or
+- Increase all three eligible scores by 1.
+- No resulting ability score may exceed 20.
+
+The validator receives the six base ability scores and proposed increases, returns validation issues, and identifies the background's fixed Origin feat. It does not apply the increases to the character, implement feat effects, grant proficiency mechanics, or generate equipment. Those remain separate systems. The values were checked against the official [SRD 5.2.1 Character Origins section](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=83).
