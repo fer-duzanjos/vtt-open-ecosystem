@@ -113,8 +113,8 @@ export function createEncounterPlan(input: EncounterPlan): EncounterPlan {
     requireText(event.description, "Environment event description");
     oneOf(event.timing, ["round-start", "round-end", "initiative-count", "phase-entry", "phase-exit", "triggered"], "event timing");
     if (event.timing === "initiative-count" &&
-        (!Number.isInteger(event.initiativeCount) || event.initiativeCount! < 1 || event.initiativeCount! > 20)) {
-      throw new RangeError("Initiative-count events require an initiative count from 1 to 20.");
+        (!Number.isInteger(event.initiativeCount) || event.initiativeCount! < 1)) {
+      throw new RangeError("Initiative-count events require a positive integer count.");
     }
     if (event.timing !== "initiative-count" && event.initiativeCount !== undefined) throw new RangeError("Initiative count is only valid for initiative-count events.");
     if (event.triggerId && !triggerIds.has(event.triggerId)) throw new RangeError("Environment event references an unknown trigger.");
