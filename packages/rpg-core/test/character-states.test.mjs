@@ -91,3 +91,20 @@ test("rejects invalid state kinds from untrusted imported data", () => {
     /kind is invalid/,
   );
 });
+
+test("rejects non-numeric or non-finite imported stat overrides", () => {
+  const invalidProfiles = [
+    { id: "unsafe", name: "Unsafe", kind: "mode", sourceFeatureId: "imported", statOverrides: { strength: "high" } },
+    { id: "nan", name: "NaN", kind: "mode", sourceFeatureId: "imported", statOverrides: { strength: Number.NaN } },
+  ];
+  for (const profile of invalidProfiles) {
+    assert.throws(() => createCharacterStateCollection("character-1", baseStats, [profile]), /finite numeric values/);
+  }
+});
+
+test("rejects arrays as imported stat override objects", () => {
+  const invalidProfiles = [
+    { id: "unsafe", name: "Unsafe", kind: "mode", sourceFeatureId: "imported", statOverrides: [] },
+  ];
+  assert.throws(() => createCharacterStateCollection("character-1", baseStats, invalidProfiles), /plain object/);
+});
