@@ -62,16 +62,28 @@ export function ingestTextSource(input: TextSourceInput): IngestedTextSource {
 
 function splitParagraphs(text: string): Array<{ start: number; end: number; text: string }> {
   const result: Array<{ start: number; end: number; text: string }> = [];
-  const pattern = /[^\\S\\r\\n]*[^\\r\\n]+/g;
-  for (const match of text.matchAll(pattern)) {
-    const raw = match[0];
-    const leading = raw.length - raw.trimStart().length;
-    const trailing = raw.length - raw.trimEnd().length;
-    const start = (match.index ?? 0) + leading;
-    const end = (match.index ?? 0) + raw.length - trailing;
-    if (end > start) result.push({ start, end, text: text.slice(start, end) });
+  const separator = /\\r?\\n[ \\t]*\\r?\\n+/g;
+  let cursor = 0;
+  for (const match of text.matchAll(separator)) {
+    appendParagraph(result, text, cursor, match.index ?? cursor);
+    cursor = (match.index ?? cursor) + match[0].length;
   }
+  appendParagraph(result, text, cursor, text.length);
   return result;
+}
+
+function appendParagraph(
+  result: Array<{ start: number; end: number; text: string }>,
+  text: string,
+  from: number,
+  to: number,
+): void {
+  const raw = text.slice(from, to);
+  const leading = raw.length - raw.trimStart().length;
+  const trailing = raw.length - raw.trimEnd().length;
+  const start = from + leading;
+  const end = to - trailing;
+  if (end > start) result.push({ start, end, text: text.slice(start, end) });
 }
 
 function fingerprint(text: string): string {
