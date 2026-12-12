@@ -15,7 +15,7 @@ export type CharacterWorldLinkKind =
 export type WorldTimelineEventKind =
   | "founded" | "dissolved" | "alliance-formed" | "alliance-ended"
   | "war-declared" | "war-ended" | "territory-changed" | "leadership-changed"
-  | "membership-started" | "membership-ended" | "exile" | "migration" | "custom";
+  | "membership-started" | "membership-ended" | "relationship-ended" | "exile" | "migration" | "custom";
 
 export interface WorldEntity {
   readonly id: string;
@@ -72,6 +72,7 @@ export interface WorldTimelineEvent {
   readonly entityIds: readonly string[];
   /** Optional character IDs affected by this event. */
   readonly characterIds?: readonly string[];
+  readonly relationshipIds?: readonly string[];
   readonly visibility: WorldVisibility;
   readonly visibleToCharacterIds?: readonly string[];
 }
@@ -97,7 +98,7 @@ export function createWorldGraph(input: CreateWorldGraphInput): WorldGraph {
   const entities = input.entities.map((entity) => ({ ...entity }));
   const relationships = (input.relationships ?? []).map((item) => ({ ...item }));
   const characterLinks = (input.characterLinks ?? []).map((item) => ({ ...item }));
-  const timelineEvents = (input.timelineEvents ?? []).map((item) => ({ ...item, entityIds: [...item.entityIds] }));
+  const timelineEvents = (input.timelineEvents ?? []).map((item) => ({ ...item, entityIds: [...item.entityIds], relationshipIds: item.relationshipIds ? [...item.relationshipIds] : undefined }));
   const entityIds = uniqueIds(entities, "World entity");
   uniqueIds(relationships, "World relationship");
   uniqueIds(characterLinks, "Character-world link");
@@ -149,13 +150,14 @@ export function createWorldGraph(input: CreateWorldGraphInput): WorldGraph {
     assertOneOf(event.kind, [
       "founded", "dissolved", "alliance-formed", "alliance-ended", "war-declared", "war-ended",
       "territory-changed", "leadership-changed", "membership-started", "membership-ended",
-      "exile", "migration", "custom",
+      "relationship-ended", "exile", "migration", "custom",
     ], "timeline event kind");
     validateDateRange(event.occurredOn);
     if (!event.entityIds.length || event.entityIds.some((id) => !entityIds.has(id))) {
       throw new RangeError("Timeline event must reference existing entities in this world.");
     }
     if (event.characterIds?.some((id) => !id.trim())) throw new RangeError("Timeline event character ids cannot be empty.");
+    if (event.relationshipIds?.some((id) => !relationships.some((relationship) => relationship.id === id))) throw new RangeError("Timeline event must reference existing relationships in this world.");
     validateVisibility(event.visibility, event.visibleToCharacterIds);
   }
 
@@ -166,6 +168,46 @@ export function createWorldGraph(input: CreateWorldGraphInput): WorldGraph {
 export function appendWorldTimelineEvent(graph: WorldGraph, event: WorldTimelineEvent): WorldGraph {
   return createWorldGraph({
     ...graph,
+    timelineEvents: [...graph.timelineEvents, event],
+  });
+}
+
+
+/** Ends an active relationship and records the change without rewriting prior snapshots. */
+export function endWorldRelationship(
+  graph: WorldGraph,
+  input: {
+    readonly relationshipId: string;
+    readonly endedOn: string;
+    readonly createdBy: string;
+    readonly eventId: string;
+    readonly eventTitle: string;
+    readonly eventDescription?: string;
+  },
+): WorldGraph {
+  requireText(input.relationshipId, "Relationship id");
+  requireText(input.createdBy, "Relationship end creator");
+  requireText(input.eventId, "Timeline event id");
+  requireText(input.eventTitle, "Timeline event title");
+  validateDateRange(undefined, input.endedOn);
+  const relationship = graph.relationships.find((item) => item.id === input.relationshipId);
+  if (!relationship) throw new RangeError("World relationship was not found.");
+  if (relationship.status !== "active") throw new RangeError("Only an active relationship can be ended.");
+  if (relationship.startsOn && input.endedOn < relationship.startsOn) throw new RangeError("End date cannot precede start date.");
+  const updatedRelationship: WorldRelationship = { ...relationship, status: "historical", endsOn: input.endedOn };
+  const event: WorldTimelineEvent = {
+    id: input.eventId, worldId: graph.worldId, createdBy: input.createdBy,
+    kind: "relationship-ended", title: input.eventTitle,
+    ...(input.eventDescription ? { description: input.eventDescription } : {}),
+    occurredOn: input.endedOn,
+    entityIds: [relationship.sourceEntityId, relationship.targetEntityId],
+    relationshipIds: [relationship.id],
+    visibility: relationship.visibility,
+    ...(relationship.visibleToCharacterIds ? { visibleToCharacterIds: relationship.visibleToCharacterIds } : {}),
+  };
+  return createWorldGraph({
+    ...graph,
+    relationships: graph.relationships.map((item) => item.id === relationship.id ? updatedRelationship : item),
     timelineEvents: [...graph.timelineEvents, event],
   });
 }
@@ -196,9 +238,10 @@ export function getVisibleWorldGraph(
     relationships: graph.relationships.filter((item) =>
       visible(item) && visibleIds.has(item.sourceEntityId) && visibleIds.has(item.targetEntityId)),
     characterLinks: graph.characterLinks.filter((item) =>
-      visible(item) && item.characterId === viewer.characterId && visibleIds.has(item.entityId)),
+      visible(item) && (viewer.isGM || item.characterId === viewer.characterId) && visibleIds.has(item.entityId)),
     timelineEvents: graph.timelineEvents.filter((item) =>
       visible(item) && item.entityIds.every((id) => visibleIds.has(id)) &&
+      (!item.relationshipIds?.length || item.relationshipIds.every((id) => graph.relationships.some((relationship) => relationship.id === id && visible(relationship)))) &&
       (!item.characterIds?.length || viewer.isGM || item.characterIds.includes(viewer.characterId ?? ""))),
   };
 }
