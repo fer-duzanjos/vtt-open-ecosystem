@@ -1,0 +1,46 @@
+name: Rules Packages CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/rpg-core/**"
+      - "packages/dnd5e-2014/**"
+      - "packages/dnd5e-2024/**"
+      - ".github/workflows/rules-packages.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "packages/rpg-core/**"
+      - "packages/dnd5e-2014/**"
+      - "packages/dnd5e-2024/**"
+      - ".github/workflows/rules-packages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules-packages:
+    name: Build and test rules packages
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - packages/rpg-core
+          - packages/dnd5e-2014
+          - packages/dnd5e-2024
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install package dependencies
+        working-directory: ${{ matrix.package }}
+        run: npm install
+      - name: Build and test
+        working-directory: ${{ matrix.package }}
+        run: npm test
