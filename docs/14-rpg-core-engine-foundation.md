@@ -58,3 +58,16 @@ The test runner uses a supported Node.js 22 environment. A green CI result confi
 
 ## Validation still requiring a developer's browser
 The extension's live room lifecycle, permission updates, and cross-player behavior remain unverified until manual smoke testing in a browser. See [Owlbear prototype validation](13-owlbear-prototype-validation.md).
+
+## D&D 5e (2014): d20 checks
+
+The rules package now resolves:
+- Ability checks using the selected ability modifier.
+- Skill checks using the governing ability, total character level, and untrained/proficient/expertise state.
+- Saving throws using the selected ability and saving throw proficiency.
+- Normal rolls, advantage, and disadvantage. Advantage keeps the higher d20; disadvantage keeps the lower.
+- Optional DC comparison, with success defined as total >= DC.
+
+The d20 source is injectable for deterministic tests. A natural 1 or 20 is not treated as an automatic failure or success for generic ability checks or saving throws. Attack-roll critical rules will be implemented separately rather than leaking into generic checks.
+
+Validation covers roll selection, modifier application, DC outcomes, natural results, and invalid inputs. These functions are ruleset-specific and remain independent of any user interface or platform adapter.
