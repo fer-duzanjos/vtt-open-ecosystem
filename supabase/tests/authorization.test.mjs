@@ -15,6 +15,7 @@ const TABLES = [
   "scenes",
   "tokens",
   "scene_events",
+  "campaign_invite_links",
 ];
 
 let db;
@@ -162,15 +163,20 @@ test("suspension removes a player's access immediately and the owner cannot be s
   await rejectsWithCode(db.rpc(seed.gm, "suspend_campaign_member", { p_campaign_id: seed.campaignId, p_user_id: seed.player }), "MEMBER_NOT_FOUND");
 });
 
-test("characters must use the campaign's ruleset", async () => {
+test("each character records its own ruleset, defaulting to the campaign's", async () => {
   const seed = await seedCampaign(db, { ruleset: "dnd5e-2014" });
-  await rejectsWithCode(
-    db.rpc(seed.player, "create_character", { p_campaign_id: seed.campaignId, p_name: "Mixed", p_ruleset_id: "dnd5e-2024" }),
-    "RULESET_MISMATCH",
-  );
+  const modern = await db.rpc(seed.player, "create_character", {
+    p_campaign_id: seed.campaignId, p_name: "Nova", p_ruleset_id: "dnd5e-2024",
+  });
+  const defaulted = await db.rpc(seed.player, "create_character", { p_campaign_id: seed.campaignId, p_name: "Classic" });
+  const rows = await db.admin("select id, ruleset_id from public.characters where id = any($1) order by name", [[modern, defaulted]]);
+  assert.deepEqual(rows, [
+    { id: defaulted, ruleset_id: "dnd5e-2014" },
+    { id: modern, ruleset_id: "dnd5e-2024" },
+  ]);
   await rejectsWithCode(
     db.rpc(seed.player, "create_character", { p_campaign_id: seed.campaignId, p_name: "Typo", p_ruleset_id: "D&D 5e" }),
-    "RULESET_MISMATCH",
+    "INVALID_CHARACTER",
   );
 });
 

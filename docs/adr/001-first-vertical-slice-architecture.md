@@ -1,6 +1,6 @@
 # ADR 001: First deployable vertical-slice architecture
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-12). The group chose this stack in the focused delivery plan; the database foundation and the first web screens are built on it.
 - **Date:** 2026-12-12
 - **Decision owners:** Project maintainers
 - **Scope:** First usable independent VTT workflow
