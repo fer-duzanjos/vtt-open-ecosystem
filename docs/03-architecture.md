@@ -50,3 +50,13 @@ Correctness, security, portability, maintainability, observability, performance,
 
 ## ADR format
 Record context, decision, alternatives, consequences, and status for each material architecture decision.
+
+## Mobile-first interface architecture
+
+Mobile usability is a product-level quality attribute and an acceptance requirement for the independent VTT MVP. The map client must support touch navigation, a map-focus mode, local overlay visibility preferences, and responsive character sheets and utility panels. Personal display preferences (such as hiding player tokens or labels) must be stored separately from shared campaign state.
+
+Do not implement synchronization through repeating page reloads. Use incremental state updates, bounded retries, explicit loading/error states, and reconnect-safe edits. See [Mobile-First UX and AI-Assisted Creation](15-mobile-first-and-ai-worldbuilding.md).
+
+## AI-assisted creation architecture
+
+AI is an optional application capability behind provider-neutral text and image generation interfaces. It must remain outside rules packages and must not become authoritative for rules calculations. Generated world content is a draft until the GM approves publication; players can create or upload their own character art within campaign permissions. All generation context must respect role-based visibility, especially GM-only secrets. Credentials remain server-side, usage/cost expectations are explicit, and core VTT features must work with AI disabled.
