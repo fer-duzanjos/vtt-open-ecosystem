@@ -144,3 +144,21 @@ test("timeline events cannot reveal a hidden relationship", () => {
   }] });
   assert.equal(getVisibleWorldGraph(graph, { isGM: false, characterId: "pc-1" }).timelineEvents.length, 0);
 });
+
+test("copies caller-owned visibility and timeline arrays when creating a graph", () => {
+  const allowed = ["pc-1"];
+  const affectedCharacters = ["pc-1"];
+  const graph = createWorldGraph({
+    worldId: "world-1",
+    entities: [{ ...entities[0], visibility: "character-specific", visibleToCharacterIds: allowed }],
+    timelineEvents: [{
+      id: "private-event", worldId: "world-1", createdBy: "gm", kind: "custom",
+      title: "Private event", occurredOn: "1200-01-01", entityIds: ["city"],
+      characterIds: affectedCharacters, visibility: "public",
+    }],
+  });
+  allowed.push("pc-2");
+  affectedCharacters.push("pc-2");
+  assert.deepEqual(graph.entities[0].visibleToCharacterIds, ["pc-1"]);
+  assert.deepEqual(graph.timelineEvents[0].characterIds, ["pc-1"]);
+});
