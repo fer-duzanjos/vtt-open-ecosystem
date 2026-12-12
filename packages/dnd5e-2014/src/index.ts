@@ -44,3 +44,7 @@ export { rollAttackRoll } from "./attacks.js";
 export type { AttackRollResult } from "./attacks.js";
 export { DAMAGE_TYPES, adjustDamage } from "./damage.js";
 export type { DamageType, DamageDefenses, DamageAdjustment } from "./damage.js";
+export { getWildShapeLimits, canUseWildShapeForm } from "./wild-shape.js";
+export type { WildShapeLimits, BeastFormCandidate } from "./wild-shape.js";
+export { getRageProgression, canEnterRage } from "./rage.js";
+export type { RageProgression } from "./rage.js";
