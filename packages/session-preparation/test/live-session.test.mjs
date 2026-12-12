@@ -63,6 +63,9 @@ test("rejects stale revisions, duplicate events, and cross-preparation state", (
   const state = startLiveSession(g, createLiveSessionState(g), "scene", 0, event("e1"));
   assert.throws(() => completeLiveSessionNode(g, state, "scene", 0, event("e2")), /revision conflict/);
   assert.throws(() => moveLiveSession(g, state, "scene", 1, event("e1")), /already at this node|unique/);
-  const other = createPreparationGraph({ ...g, preparation: { ...g.preparation, id: "other" } });
+  const other = createPreparationGraph({
+    preparation: { id: "other", createdBy: "gm", title: "Other", status: "draft", sourceIds: [] },
+    sources: [], passages: [], nodes: [], edges: [],
+  });
   assert.throws(() => projectLiveSessionForPlayer(other, state), /different preparation/);
 });
