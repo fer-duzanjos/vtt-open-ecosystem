@@ -25,3 +25,28 @@ test("rejects invalid levels and use counts", () => {
   assert.throws(() => getRageProgression(0), RangeError);
   assert.throws(() => canEnterRage({ barbarianLevel: 2, wearingHeavyArmor: false, remainingUses: -1 }), RangeError);
 });
+
+test("ends Rage at turn end only when neither trigger occurred, or when unconscious", async () => {
+  const { shouldEndRageAtTurnEnd } = await import("../dist/index.js");
+  assert.equal(shouldEndRageAtTurnEnd({ unconscious: false, attackedHostileCreatureSincePreviousTurn: false, tookDamageSincePreviousTurn: false }), true);
+  assert.equal(shouldEndRageAtTurnEnd({ unconscious: false, attackedHostileCreatureSincePreviousTurn: true, tookDamageSincePreviousTurn: false }), false);
+  assert.equal(shouldEndRageAtTurnEnd({ unconscious: false, attackedHostileCreatureSincePreviousTurn: false, tookDamageSincePreviousTurn: true }), false);
+  assert.equal(shouldEndRageAtTurnEnd({ unconscious: true, attackedHostileCreatureSincePreviousTurn: true, tookDamageSincePreviousTurn: true }), true);
+});
+
+test("applies Rage damage bonus only to melee weapon attacks using Strength", async () => {
+  const { getRageDamageBonus } = await import("../dist/index.js");
+  assert.equal(getRageDamageBonus({ barbarianLevel: 9, meleeWeaponAttack: true, usedStrength: true }), 3);
+  assert.equal(getRageDamageBonus({ barbarianLevel: 9, meleeWeaponAttack: true, usedStrength: false }), 0);
+  assert.equal(getRageDamageBonus({ barbarianLevel: 9, meleeWeaponAttack: false, usedStrength: true }), 0);
+});
+
+test("exposes Rage benefits and spell restrictions", async () => {
+  const { getRageBenefits } = await import("../dist/index.js");
+  assert.deepEqual(getRageBenefits(), {
+    strengthCheckAndSaveAdvantage: true,
+    resistance: ["bludgeoning", "piercing", "slashing"],
+    canCastSpells: false,
+    canConcentrateOnSpells: false,
+  });
+});
