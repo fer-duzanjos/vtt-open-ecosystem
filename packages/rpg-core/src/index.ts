@@ -38,3 +38,5 @@ export type {
   SceneEnvironmentLayer,
   SceneEnvironmentState,
 } from "./scene-environment.js";
+export { createResourceState, spendResource, recoverResource, setResourceMaximum } from "./resources.js";
+export type { ResourceRecovery, ResourcePool, ResourceState } from "./resources.js";
