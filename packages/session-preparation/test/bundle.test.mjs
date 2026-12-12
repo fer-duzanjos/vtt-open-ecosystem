@@ -46,7 +46,7 @@ test("rejects cross-preparation and unlinked combatant references", () => {
   assert.throws(() => createSessionPreparationBundle(graph(), [{ ...input, combatants: [{ ...input.combatants[0], sourceNodeId: "missing" }] }]), /outside this preparation/);
 });
 
-test("requires each encounter plan to have a unique linked node", () => {
+test("requires each encounter plan to link to an encounter node", () => {
   const input = encounter();
   assert.throws(() => createSessionPreparationBundle(graph(), [{ ...input, preparationNodeId: undefined }]), /must link/);
 });
