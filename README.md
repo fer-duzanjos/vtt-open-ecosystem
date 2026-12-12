@@ -81,6 +81,9 @@ Implemented packages include `packages/rpg-core/`, `packages/dnd5e-2014/`, `pack
 - [Text source ingestion](docs/36-text-source-ingestion.md)
 - [First vertical slice: database foundation](docs/38-first-slice-database.md)
 
+### Architecture Decision Records
+- [ADR 001 — First deployable vertical-slice architecture (proposed)](docs/adr/001-first-vertical-slice-architecture.md)
+
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
 
