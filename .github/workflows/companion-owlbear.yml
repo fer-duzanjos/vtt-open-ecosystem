@@ -1,0 +1,32 @@
+name: Owlbear Companion CI
+
+on:
+  push:
+    paths:
+      - "apps/companion-owlbear/**"
+      - ".github/workflows/companion-owlbear.yml"
+  pull_request:
+    paths:
+      - "apps/companion-owlbear/**"
+      - ".github/workflows/companion-owlbear.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        working-directory: apps/companion-owlbear
+        run: npm install
+      - name: Build extension
+        working-directory: apps/companion-owlbear
+        run: npm run build
