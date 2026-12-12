@@ -58,6 +58,7 @@ Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packag
 - [Mobile-first UX and AI-assisted creation](docs/15-mobile-first-and-ai-worldbuilding.md)
 - [Localization and language support](docs/16-localization-and-language-support.md)
 - [Character-to-token state synchronization](docs/17-character-token-synchronization.md)
+- [Spell areas and freeform effects](docs/18-spell-areas-and-freeform-effects.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
