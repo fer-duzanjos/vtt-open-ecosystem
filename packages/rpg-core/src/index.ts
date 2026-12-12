@@ -52,5 +52,5 @@ export type {
 export { resolveContentCatalog } from "./content-catalog.js";
 export type { ContentDistribution, ContentImplementationStatus, ContentSource, ContentPrerequisites, CatalogEntry, ContentCatalog, ContentCatalogCharacter, ResolveContentCatalogInput, CatalogAvailability, ResolvedCatalogEntry } from "./content-catalog.js";
 
-export { createWorldGraph, getVisibleWorldGraph } from "./world-entities.js";
-export type { WorldEntityKind, WorldVisibility, WorldRelationshipStatus, WorldRelationshipKind, CharacterWorldLinkKind, WorldEntity, WorldRelationship, CharacterWorldLink, WorldGraph, CreateWorldGraphInput } from "./world-entities.js";
+export { createWorldGraph, getVisibleWorldGraph, appendWorldTimelineEvent, getWorldTimeline } from "./world-entities.js";
+export type { WorldEntityKind, WorldVisibility, WorldRelationshipStatus, WorldRelationshipKind, CharacterWorldLinkKind, WorldEntity, WorldRelationship, CharacterWorldLink, WorldGraph, WorldTimelineEvent, WorldTimelineEventKind, CreateWorldGraphInput } from "./world-entities.js";
