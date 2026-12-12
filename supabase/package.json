@@ -1,0 +1,16 @@
+{
+  "name": "@vtt-open-ecosystem/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Supabase migrations and database authorization tests for the first VTT vertical slice.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "pg": "^8.16.3"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

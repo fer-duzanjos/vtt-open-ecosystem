@@ -25,11 +25,12 @@ This verifies compilation and the tests included in the repository at that commi
 | D&D 5e (2014) | Character/rules foundations including ability calculations, checks, saves, attacks, damage, HP, death saves, resources, class feature foundations, Wild Shape/Rage and spellcasting data contracts | Not exhaustive rules coverage; several feature interactions and content data remain incomplete |
 | D&D 5e (2024) | SRD catalog metadata, character build validation, background/ability-score creation, language selection | Catalog entries marked metadata-only are not complete rules implementations |
 | Companion | Read-only extension prototype with connection/room/scene readiness status | Live in-room validation remains pending; no write operations or persistent campaign data |
+| First-slice database | Supabase migrations for campaigns, memberships, characters, scenes, tokens and scene events; RLS; GM/player commands; idempotent revision-checked token move; player-safe snapshot ([details](38-first-slice-database.md)) | Tested on plain PostgreSQL with an auth shim; no Supabase stack run, maps, realtime or web client yet |
 | Security baseline | CodeQL workflow, dependency review on PRs, Dependabot, security guidance | No independent audit or penetration test |
 
 ### Specified but not yet implemented as a usable workflow
 
-- Campaign/world persistence, account and role management, server-side authorization.
+- Campaign/world persistence, account and role management, server-side authorization beyond the first-slice database foundation.
 - GM world studio for locations, factions, relationships, timeline and visibility.
 - Character studio that links characters to world origins, memberships and histories.
 - Native interactive character sheets connected to the rules packages.
