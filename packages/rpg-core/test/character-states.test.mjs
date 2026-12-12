@@ -69,3 +69,25 @@ test("rejects ambiguous stat overrides from simultaneously active states", () =>
   state = activateCharacterState(state, "might", 110, 2);
   assert.throws(() => getCharacterStateView(state), /Conflicting active character states/);
 });
+
+test("rejects prototype-related keys in imported stat overrides", () => {
+  const unsafeOverrides = JSON.parse('{"__proto__":{"polluted":true}}');
+  const unsafeProfiles = [
+    { id: "unsafe", name: "Unsafe", kind: "mode", sourceFeatureId: "imported", statOverrides: unsafeOverrides },
+  ];
+  assert.throws(
+    () => createCharacterStateCollection("character-1", baseStats, unsafeProfiles),
+    /forbidden stat key/,
+  );
+  assert.equal({}.polluted, undefined);
+});
+
+test("rejects invalid state kinds from untrusted imported data", () => {
+  const invalidProfiles = [
+    { id: "unsafe", name: "Unsafe", kind: "admin", sourceFeatureId: "imported", statOverrides: {} },
+  ];
+  assert.throws(
+    () => createCharacterStateCollection("character-1", baseStats, invalidProfiles),
+    /kind is invalid/,
+  );
+});
