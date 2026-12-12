@@ -97,8 +97,15 @@ export function getCharacterStateView<TStats extends object>(
   collection: CharacterStateCollection<TStats>,
 ): { readonly stats: TStats; readonly activeProfileIds: readonly string[]; readonly tokenAppearanceIds: readonly string[] } {
   const stats = { ...collection.baseStats } as Record<string, unknown>;
+  const appliedOverrides = new Map<string, unknown>();
   for (const state of collection.activeStates) {
-    Object.assign(stats, state.statOverrides);
+    for (const [key, value] of Object.entries(state.statOverrides)) {
+      if (appliedOverrides.has(key) && !Object.is(appliedOverrides.get(key), value)) {
+        throw new RangeError(`Conflicting active character states modify "${key}".`);
+      }
+      appliedOverrides.set(key, value);
+      stats[key] = value;
+    }
   }
   return {
     stats: stats as TStats,
