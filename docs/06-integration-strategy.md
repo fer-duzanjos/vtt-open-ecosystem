@@ -50,3 +50,6 @@ Document data flow, justify permission scope, test error behavior, and ensure th
 
 ## Adapter capability contract
 Every adapter should report capabilities rather than pretending all platforms support the same operations. Suggested capability flags include characterRead, characterWrite, sceneRead, sceneWrite, combatRead, combatWrite, metadataRead, metadataWrite, and externalServiceCommunication. A capability is enabled only when the platform's current official documentation and a working test support it.
+
+## Contract reference
+The normative adapter boundary is defined in [Adapter Capability Contract](11-adapter-capability-contract.md). Platform adapters must report granular resource operations and scopes, rather than broad unsupported assumptions. The initial integration prototype is read-only and must not introduce account linking, external backend synchronization, or character/campaign writes until the extension lifecycle and permission behavior have been tested.
