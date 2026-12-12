@@ -83,3 +83,16 @@ The UI must make the selected mode visible and understandable. Never silently co
 - Owlbear Rodeo: extension metadata is shared through namespaced metadata on scene items and players; extensions must avoid key collisions: https://docs.owlbear.rodeo/extensions/reference/metadata/
 
 These references inform product behavior and integration patterns. They do not authorize copying proprietary implementation or using undocumented/private APIs.
+
+## Initial RPG Core implementation
+
+The first provider-neutral projection module is implemented in `packages/rpg-core/src/token-projection.ts`.
+
+- `projectCharacterStateToToken` derives HP bar values, status markers, unconscious/dead presentation state, and active-form appearance from canonical character mechanics.
+- A character at 0 HP is projected as unconscious unless a dead condition is explicitly present.
+- Duplicate condition markers are removed; dead takes precedence over unconscious.
+- `applyTokenLocalDisplayPreferences` filters visible status markers and controls local HP bar, nameplate, and token visibility without mutating shared mechanics.
+- Input validation rejects invalid HP values and unsupported condition identifiers.
+- Unit tests cover 0 HP, death precedence, alternate-form appearance, local visibility, and invalid input.
+
+This is a pure projection layer, not yet a live token adapter. No multiplayer transport or platform-specific token update has been connected. The next integration step is to feed authoritative character events into this projection and apply it through a permission-checked adapter.
