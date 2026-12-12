@@ -50,3 +50,19 @@ test("exposes Rage benefits and spell restrictions", async () => {
     canConcentrateOnSpells: false,
   });
 });
+
+test("Rage resistances compose with existing physical damage defenses", async () => {
+  const { getRageDamageDefenses, adjustDamage } = await import("../dist/index.js");
+  const defenses = getRageDamageDefenses(true, ["fire", "slashing"]);
+  assert.deepEqual(defenses, ["fire", "slashing", "bludgeoning", "piercing"]);
+  assert.equal(adjustDamage(9, "bludgeoning", { resistances: defenses }).afterDefenses, 4);
+  assert.deepEqual(getRageDamageDefenses(false, ["fire"]), ["fire"]);
+});
+
+test("Rage grants Strength advantage and cancels disadvantage", async () => {
+  const { getRageStrengthRollMode } = await import("../dist/index.js");
+  assert.equal(getRageStrengthRollMode({ isRaging: true, ability: "strength" }), "advantage");
+  assert.equal(getRageStrengthRollMode({ isRaging: true, ability: "strength", existingMode: "disadvantage" }), "normal");
+  assert.equal(getRageStrengthRollMode({ isRaging: true, ability: "wisdom", existingMode: "disadvantage" }), "disadvantage");
+  assert.equal(getRageStrengthRollMode({ isRaging: false, ability: "strength" }), "normal");
+});
