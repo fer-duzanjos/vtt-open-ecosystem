@@ -183,7 +183,18 @@ export function projectPreparationGraph(graph: PreparationGraph, viewer: Prepara
     if (node.visibility === "reveal-controlled") return revealed.has(node.id);
     return false;
   };
-  const nodes = graph.nodes.filter(visible);
+  const initiallyVisible = new Set(graph.nodes.filter(visible).map((node) => node.id));
+  const byId = new Map(graph.nodes.map((node) => [node.id, node]));
+  // A visible child must not disclose the existence or identity of a hidden parent.
+  const nodes = graph.nodes.filter((node) => {
+    if (!initiallyVisible.has(node.id)) return false;
+    let parentId = node.parentId;
+    while (parentId) {
+      if (!initiallyVisible.has(parentId)) return false;
+      parentId = byId.get(parentId)?.parentId;
+    }
+    return true;
+  });
   const visibleIds = new Set(nodes.map((node) => node.id));
   const passagesUsed = new Set(nodes.flatMap((node) => node.sourcePassageIds));
   const passages = graph.passages.filter((passage) => passagesUsed.has(passage.id));
