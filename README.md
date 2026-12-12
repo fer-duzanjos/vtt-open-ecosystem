@@ -50,6 +50,7 @@ The structure is a target architecture; it does not imply that all packages alre
 - [Licensing](docs/07-licensing.md)
 - [Development roadmap](docs/08-development-roadmap.md)
 - [Glossary](docs/09-glossary.md)
+- [Initial research findings](docs/10-initial-research-findings.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
