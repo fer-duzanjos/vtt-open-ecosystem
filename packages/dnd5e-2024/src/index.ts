@@ -32,3 +32,6 @@ export type {
   AbilityScoreGenerationMethod,
   AbilityScoreSetValidation,
 } from "./ability-scores.js";
+
+export { validateDnd5e2024CharacterCreation } from "./character-creation.js";
+export type { Dnd5e2024CharacterCreationInput, Dnd5e2024CharacterCreationValidation } from "./character-creation.js";
