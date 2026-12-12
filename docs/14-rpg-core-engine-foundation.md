@@ -120,3 +120,14 @@ The rules package now resolves attack rolls from an explicit attack modifier and
 - Advantage and disadvantage are resolved by the shared d20 check helper before the attack outcome is determined.
 
 The helper does not infer an attack modifier from a weapon or character. Weapon properties, proficiency eligibility, ability selection, range, cover, and situational modifiers must be resolved by later character/equipment/combat services. Critical damage dice and damage-type application are also separate follow-up work.
+
+## D&D 5e (2014): typed damage defenses
+
+The rules package now recognizes the 13 standard damage types and applies a target's explicit damage defenses:
+- Resistance halves damage, rounding down.
+- Vulnerability doubles damage.
+- Immunity reduces damage of that type to zero.
+- Resistance and vulnerability to the same damage type cancel each other.
+- Immunity takes precedence over the other two defenses.
+
+This helper adjusts one damage type at a time. It does not infer defenses from character features, equipment, or conditions, and it does not apply the resulting damage to hit points; those responsibilities remain separate so multiple damage components can be resolved transparently.
