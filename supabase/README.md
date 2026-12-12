@@ -25,12 +25,27 @@ DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test
 
 ## Running with the Supabase CLI
 
-With Docker available, the official local stack applies the same migrations:
+With Docker available, the official local stack applies the same migrations. The CLI version is pinned in `package.json`, so run `npm ci` first:
 
 ```sh
+npm ci
 npx supabase start      # first run downloads the container images
 npx supabase db reset   # re-applies every migration to the local database
 ```
+
+The web app's browser tests (`apps/vtt-web`, `npm run e2e`) run against this local stack.
+
+## Deploying migrations to the hosted project
+
+`.github/workflows/deploy-database.yml` runs `supabase db push` whenever migrations reach `main`. It stays idle until the repository has:
+
+| Kind | Name | Value |
+|---|---|---|
+| Variable | `SUPABASE_PROJECT_REF` | The project id from the dashboard URL (for example `nqpraidzmtgreeuhdohn`) |
+| Secret | `SUPABASE_ACCESS_TOKEN` | A personal access token from the Supabase dashboard (Account → Access Tokens) |
+| Secret | `SUPABASE_DB_PASSWORD` | The database password chosen when the project was created |
+
+Add them under the repository's Settings → Secrets and variables → Actions. The workflow can also be started by hand from the Actions tab.
 
 The CLI prints the local API URL and keys. Only the publishable (anon) key may ever be used in browser code. The service-role key is server-only and must never be committed or bundled.
 

@@ -1,7 +1,7 @@
 # First Vertical Slice: Database Foundation
 
-**Status:** Implemented and tested against plain PostgreSQL 16/17 with a Supabase compatibility shim. Not yet run on a hosted Supabase project or through the Supabase local stack.
-**Related:** ADR 001 — first vertical-slice architecture (PR #19), First-slice data and persistence contract (PR #20), [Application security baseline](23-application-security.md), [Delivery readiness audit](29-delivery-readiness-audit.md)
+**Status:** Implemented. The test suite runs on plain PostgreSQL 16/17 with a Supabase compatibility shim, and every migration also applies cleanly through the Supabase local stack (`supabase db reset`), where the web app's browser tests exercise it with real sign-ins.
+**Related:** [ADR 001 — first vertical-slice architecture](adr/001-first-vertical-slice-architecture.md), [First-slice data and persistence contract](37-first-slice-data-persistence-contract.md), [Application security baseline](23-application-security.md), [Delivery readiness audit](29-delivery-readiness-audit.md)
 **Code:** [`supabase/`](../supabase/README.md)
 
 ## What this increment delivers
@@ -18,6 +18,7 @@ This is steps 2–8 of the contract's implementation sequence, limited to the da
 | Token placement, visible or hidden from players | `place_token` |
 | Authoritative, idempotent token movement with revision checks | `move_token` |
 | Player-safe scene snapshot for reconnects | `get_scene_snapshot` |
+| Invitation links with hashed tokens, expiry and revocation | `create_campaign_invite_link`, `get_invite_preview`, `join_campaign_with_invite`, `revoke_campaign_invite_link` |
 | Append-only scene events, one per scene revision | `scene_events` table |
 
 ## Security model
@@ -51,28 +52,29 @@ These are the narrowest safe choices from section 10 of the data contract. Chang
 | Open question | Decision in this slice |
 |---|---|
 | Can a GM also act as a player? | No. A user has one membership per campaign. GMs can move every token anyway. |
-| How do invitations work? | The GM invites an existing user by user id. There is no email lookup, so the command cannot be used to discover accounts. Invitation links are a later increment. |
+| How do invitations work? | Mainly by link: the GM creates a link valid for 1 to 720 hours (7 days in the app). Only a SHA-256 hash of its token is stored; unknown, expired and revoked tokens all answer `INVITE_NOT_FOUND`, and suspended members cannot rejoin through a link. The GM can also invite an existing user by user id. There is no email lookup, so neither path can be used to discover accounts. |
 | Can a character have several controllers? | No. One controller, who must be a member of the same campaign. Players always control the characters they create. |
 | Is movement freeform or grid-constrained? | Freeform inside the scene. The whole token footprint must fit inside the scene bounds. |
 | Coordinate convention | Scene units, origin at the top-left corner. `grid_size` records the grid cell size in the same units. |
 | Scene and token revisions | Separate. The token revision is always checked. The scene revision is checked only when the client sends `expected_scene_revision`, so players moving different tokens do not block each other. |
-| Can characters mix rulesets? | No. A character must use its campaign's ruleset (`dnd5e-2014` or `dnd5e-2024`). |
+| Can characters mix rulesets? | Yes, because the group plays a mix of 2014 and 2024. Each character records its own ruleset (`dnd5e-2014` or `dnd5e-2024`); the campaign ruleset is the default for new characters. Rules automation, when it arrives, must read the character's ruleset, never the campaign's. |
 | Deletion and retention | No delete commands yet. Campaigns have an `archived` status; archived campaigns stay readable and reject commands. |
 
 ## Tests
 
-`supabase/tests/` holds 29 tests that apply every migration to a fresh database:
+`supabase/tests/` holds 36 tests that apply every migration to a fresh database:
 
-- **Authorization:** anonymous access, outsiders with known ids, direct table writes with forged identities and revisions, player attempts at GM commands, invited-but-not-joined users, suspension, ruleset mixing, character control, cross-campaign references and profile privacy.
+- **Authorization:** anonymous access, outsiders with known ids, direct table writes with forged identities and revisions, player attempts at GM commands, invited-but-not-joined users, suspension, per-character rulesets, character control, cross-campaign references and profile privacy.
+- **Invitation links:** joining by link, hashed storage, GM-only listing, players unable to create or revoke links, revoked/expired/unknown tokens answering alike, repeated joins, pending invitations, suspended members, anonymous callers, and profile names and avatars from Discord metadata.
 - **Movement:** accepted moves recorded exactly once, control rules, stale revisions without partial writes, optional scene revision, idempotent retries, footprint bounds including NaN and infinities, two concurrent transactions from the same revision, rollback, hidden-token privacy, and snapshot plus missed-event recovery.
 
 The tests were also checked against deliberately broken migrations: removing the hidden-token RLS condition, or leaving the default grants to `anon` in place, makes the matching tests fail.
 
 ## Known limitations and next increments
 
-1. **Supabase stack not yet exercised.** The tests use a shim for `auth.uid()`, the `auth.users` table and the API roles. The migrations still need a run through `supabase db reset` and the Data API (PostgREST) with real JWTs.
+1. **Hosted project not yet verified.** The migrations apply on the Supabase local stack and the web app's tests use real JWTs through the Data API. The first push to the hosted project happens through the Deploy Database workflow.
 2. **No realtime yet.** Accepted events are stored, but no private Broadcast is sent. Next step: a database-originated broadcast on a private per-scene channel, with RLS on `realtime.messages`.
 3. **No maps yet.** `assets` and `scene_maps` from the contract, the private Storage bucket and upload limits are the next schema increment.
-4. **No web client.** The React/Vite shell, sign-in and the GM and player screens come after the realtime and map increments, with Playwright tests on desktop and mobile viewports.
-5. **Limited membership management.** There is no reactivation, role change, ownership transfer or invitation expiry yet.
+4. **Web client covers campaigns only.** Sign-in, campaigns, invitations and characters exist in `apps/vtt-web`. Scenes, tokens and movement have database commands but no screens yet.
+5. **Limited membership management.** There is no reactivation, role change or ownership transfer yet, and suspension has no screen.
 6. **Hidden token moves advance the scene revision for everyone.** A player's client sees a revision gap and refetches the snapshot. That is correct, but it reveals that something changed, not what.
