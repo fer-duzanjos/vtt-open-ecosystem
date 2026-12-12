@@ -1,4 +1,4 @@
-export type DeathState = "dying" | "stable" | "dead";
+export type DeathState = "dying" | "stable" | "dead" | "conscious";
 
 export interface DeathSavingThrowState {
   readonly successes: number;
@@ -26,7 +26,7 @@ export function resolveDeathSavingThrow(
 
   if (roll === 20) {
     return {
-      state: { successes: 0, failures: 0, state: "stable" },
+      state: { successes: 0, failures: 0, state: "conscious" },
       outcome: "critical-success",
       regainedHitPoints: 1,
     };
@@ -68,11 +68,11 @@ function validateDeathState(state: DeathSavingThrowState): void {
   if (!Number.isSafeInteger(state.failures) || state.failures < 0 || state.failures > 3) {
     throw new RangeError("Death save failures must be an integer from zero to three.");
   }
-  if (!["dying", "stable", "dead"].includes(state.state)) {
+  if (!["dying", "stable", "dead", "conscious"].includes(state.state)) {
     throw new RangeError("Invalid death state.");
   }
   if ((state.state === "dead" && state.failures !== 3) ||
-      (state.state === "stable" && state.successes !== 3 && state.failures !== 0)) {
+      (state.state === "stable" && state.successes !== 3 && state.failures !== 0) ||\n      (state.state === "conscious" && (state.successes !== 0 || state.failures !== 0)) ||\n      (state.state === "dying" && (state.successes === 3 || state.failures === 3))) {
     throw new RangeError("Death state is inconsistent with death saving throw counters.");
   }
 }
