@@ -214,3 +214,10 @@ The resolver:
 Tests cover retained mental scores, replaced physical statistics, skill proficiency selection, saving throw proficiency selection, senses, speech, spellcasting restriction, and malformed beast profiles.
 
 Still not implemented: a curated beast stat-block catalogue, form-specific attacks/actions, equipment meld/drop rules, size and carrying capacity, special traits, concentration-check flow, and full character-sheet/token activation lifecycle. The resolver is a rules-domain primitive, not yet a player-facing form picker.
+
+
+## Spellcasting data implementation status
+
+The package now has a typed spell access and slot-eligibility foundation in `src/spellcasting.ts`. It distinguishes known, prepared, spellbook, and always-prepared entries; ordinary spell-slot pools from Pact Magic pools; and the character's current ability to cast spells. It does not yet calculate each class's preparation/known-spell progression or multiclass slot totals. Those values must be resolved by class-specific rules modules before being supplied to the generic cast-eligibility resolver.
+
+A spellbook entry is not automatically a prepared spell. Cantrips do not consume spell slots. A higher-level slot may be selected for a lower-level spell. The resolver only previews eligible pools and never spends resources.
