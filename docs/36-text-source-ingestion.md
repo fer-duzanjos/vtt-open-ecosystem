@@ -4,7 +4,7 @@
 
 ## Supported first slice
 
-The `ingestTextSource` adapter accepts pasted notes or already-decoded plain text. It preserves the exact input string, creates a source record, computes a lightweight FNV-1a change-detection fingerprint, and splits non-empty lines into passage records with exact text offsets. The passages can be passed directly into `createPreparationGraph`.
+The `ingestTextSource` adapter accepts pasted notes or already-decoded plain text. It preserves the exact input string, creates a source record, computes a lightweight FNV-1a change-detection fingerprint, and splits the text into paragraph passages with exact text offsets. A paragraph boundary is one or more blank lines (lines that are empty or contain only spaces/tabs), with LF or CRLF endings. Single line breaks stay inside a passage, and leading/trailing whitespace is excluded from each passage's offsets without changing the stored text. The passages can be passed directly into `createPreparationGraph`.
 
 The fingerprint is not cryptographic and must not be used for integrity, authentication, or security decisions. Applications needing cryptographic content identity should calculate a SHA-256 digest in their infrastructure layer.
 
