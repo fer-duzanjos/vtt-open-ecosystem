@@ -43,7 +43,7 @@ The outline hierarchy must preserve acts, scenes and beats; not every node must 
 
 ### PreparationEdge
 
-Represents an explicit relationship between nodes: `precedes`, `alternative-to`, `reveals`, `requires`, `triggered-by`, `consequence-of`, `located-at`, `involves`, `supports-clue`, `custom`.
+Represents an explicit relationship between nodes: `precedes`, `alternative-to`, `reveals`, `requires`, `triggered-by`, `consequence-of`, `located-at`, `involves`, `supports-clue`, `offers-choice`, `leads-to`, `results-in`, `custom`.
 
 Edges are directional where their meaning requires direction. Do not infer a required prerequisite merely because two items appear in sequence in a document.
 

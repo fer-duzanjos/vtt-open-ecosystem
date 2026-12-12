@@ -18,6 +18,7 @@ Build companion tools for existing virtual tabletop platforms through documented
 | Component | Purpose |
 |---|---|
 | RPG Core Engine | Rules, dice, characters, combat, spells, conditions, and inventory |
+| Session Preparation | Source-aware adventure preparation, scene graph, visibility and review contracts |
 | VTT Companion | Campaign, character, spell, and encounter utilities |
 | Independent VTT | Maps, tokens, multiplayer, fog of war, lighting, chat, and dice |
 | Shared Data Layer | Common models and synchronization contracts |
@@ -28,16 +29,14 @@ Candidate stack: TypeScript, React, Node.js/NestJS, PostgreSQL, Prisma, Socket.I
 ## Repository structure
 ```text
 apps/ (companion, vtt-web, api, admin)
-packages/ (rpg-core, dnd5e-2014, character, combat, dice, inventory, spells, maps, shared, adapters)
-database/
+packages/ (rpg-core, session-preparation, dnd5e-2014, dnd5e-2024, adapters, ...)
 docs/ (including adr/)
-tests/
 ```
 
-Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packages/dnd5e-2014/`. Other listed directories remain planned.
+Implemented packages include `packages/rpg-core/`, `packages/dnd5e-2014/`, `packages/dnd5e-2024/`, and the initial pure-domain `packages/session-preparation/`. The read-only companion prototype lives in `apps/companion-owlbear/`.
 
 ## Current status
-**Phase 1 — RPG Core Engine (foundation started).** The repository now contains a read-only companion prototype, a system-agnostic dice package, and an initial D&D 5e (2014) calculation package. Automated builds and unit tests are being added incrementally. Live browser validation is still pending.
+**RPG and preparation domain foundations.** The session preparation package validates source registries, passage provenance, hierarchical scene nodes, relationship edges, review status, and player-safe projections. Player projections omit source-document metadata and excerpts. Encounter planning and its runtime lifecycle track objectives, phases, triggers, event history, and explicit GM resolution without assuming victory from hit points. Encounter plans link to outline nodes and reuse existing NPC, creature, location and clue nodes through explicit graph edges. Story route analysis follows explicit clue, scene, alternative-path and player-choice links without enforcing mandatory clues or selecting canon. Source-linked asset suggestions validate their preparation references, require spatial briefs for tactical maps, and keep approval separate from player visibility. The live-session runtime tracks navigation, skipped/completed beats, clue discovery and explicit reveals with revision checks and player-safe projections. It is a pure domain package; no file upload/parser, database, AI extraction, or user interface is implemented yet. GitHub Actions builds and tests all domain packages.
 
 ## Documentation
 - [Project vision](docs/00-project-vision.md)
@@ -72,6 +71,10 @@ Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packag
 - [Delivery readiness audit](docs/29-delivery-readiness-audit.md)
 - [Session Preparation Studio and Campaign Calendar](docs/30-session-preparation-studio-and-campaign-calendar.md)
 - [Session preparation domain contracts](docs/31-session-preparation-domain-contracts.md)
+- [Encounter linking and story graph](docs/32-encounter-linking-and-story-graph.md)
+- [Story clues, player choices and consequences](docs/33-story-clues-choices-consequences.md)
+- [Asset suggestion lifecycle](docs/34-asset-suggestion-lifecycle.md)
+- [Live session runtime](docs/35-live-session-runtime.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.

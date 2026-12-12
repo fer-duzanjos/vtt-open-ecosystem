@@ -7,6 +7,7 @@ on:
       - "packages/rpg-core/**"
       - "packages/dnd5e-2014/**"
       - "packages/dnd5e-2024/**"
+      - "packages/session-preparation/**"
       - ".github/workflows/rules-packages.yml"
   pull_request:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - "packages/rpg-core/**"
       - "packages/dnd5e-2014/**"
       - "packages/dnd5e-2024/**"
+      - "packages/session-preparation/**"
       - ".github/workflows/rules-packages.yml"
   workflow_dispatch:
 
@@ -22,7 +24,7 @@ permissions:
 
 jobs:
   rules-packages:
-    name: Build and test rules packages
+    name: Build and test domain packages
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -31,6 +33,7 @@ jobs:
           - packages/rpg-core
           - packages/dnd5e-2014
           - packages/dnd5e-2024
+          - packages/session-preparation
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
