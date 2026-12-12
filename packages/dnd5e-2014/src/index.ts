@@ -46,5 +46,5 @@ export { DAMAGE_TYPES, adjustDamage } from "./damage.js";
 export type { DamageType, DamageDefenses, DamageAdjustment } from "./damage.js";
 export { getWildShapeLimits, canUseWildShapeForm, applyWildShapeDamage, revertWildShape } from "./wild-shape.js";
 export type { WildShapeLimits, BeastFormCandidate, WildShapeHitPointState, WildShapeDamageResult } from "./wild-shape.js";
-export { getRageProgression, canEnterRage } from "./rage.js";
-export type { RageProgression } from "./rage.js";
+export { getRageProgression, canEnterRage, shouldEndRageAtTurnEnd, getRageDamageBonus, getRageBenefits } from "./rage.js";
+export type { RageProgression, RageTurnActivity } from "./rage.js";
