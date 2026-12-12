@@ -88,7 +88,7 @@ export function validateCharacterCombatStats(stats: CharacterCombatStats): void 
   if (!Number.isSafeInteger(hp.maximum) || hp.maximum < 1) {
     throw new RangeError("Maximum hit points must be a positive integer.");
   }
-  if (!Number.isSafeInteger(hp.current) || hp.current < -hp.maximum) {
+  if (!Number.isSafeInteger(hp.current) || hp.current < -hp.maximum || hp.current > hp.maximum) {
     throw new RangeError("Current hit points must be an integer no lower than negative maximum HP.");
   }
   if (!Number.isSafeInteger(hp.temporary) || hp.temporary < 0) {
