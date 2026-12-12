@@ -42,3 +42,5 @@ export { resolveDeathSavingThrow, recordDamageWhileDying } from "./death-saves.j
 export type { DeathState, DeathSavingThrowState, DeathSavingThrowResult } from "./death-saves.js";
 export { rollAttackRoll } from "./attacks.js";
 export type { AttackRollResult } from "./attacks.js";
+export { DAMAGE_TYPES, adjustDamage } from "./damage.js";
+export type { DamageType, DamageDefenses, DamageAdjustment } from "./damage.js";
