@@ -46,7 +46,9 @@ export function rollD20Check(
     return Math.floor(sample * 20) + 1;
   };
 
-  const rolls: readonly [number] | readonly [number, number] = mode === "normal"\n    ? [roll()]\n    : [roll(), roll()];
+  const rolls: readonly [number] | readonly [number, number] = mode === "normal"
+    ? [roll()]
+    : [roll(), roll()];
   const selectedRoll = mode === "advantage"
     ? Math.max(...rolls)
     : mode === "disadvantage"
