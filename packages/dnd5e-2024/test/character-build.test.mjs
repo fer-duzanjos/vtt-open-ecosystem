@@ -53,7 +53,7 @@ test("requires a subclass at level three or above in this single-class flow", ()
 test("rejects unknown and wrongly typed catalog options", () => {
   const unknown = validateDnd5e2024CharacterBuild({ ...validLevelOneBuild, speciesId: "species-unknown" });
   assert.ok(unknown.issues.some((issue) => issue.code === "unknown-option"));
-  const wrongType = validateDnd5e2024CharacterBuild({ ...validLevelOneBuild, speciesId: "class-elf" });
+  const wrongType = validateDnd5e2024CharacterBuild({ ...validLevelOneBuild, speciesId: "class-druid" });
   assert.ok(wrongType.issues.some((issue) => issue.code === "wrong-option-type"));
 });
 
