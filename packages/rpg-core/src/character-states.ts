@@ -124,10 +124,21 @@ function validateProfile<TStats extends object>(profile: CharacterStateProfile<T
   if (profile.kind !== "form" && profile.kind !== "mode") {
     throw new RangeError("Character state kind is invalid.");
   }
+  if (!profile.statOverrides || typeof profile.statOverrides !== "object" ||
+      Array.isArray(profile.statOverrides)) {
+    throw new RangeError("Character state stat overrides must be a plain object.");
+  }
+  const prototype = Object.getPrototypeOf(profile.statOverrides);
+  if (prototype !== Object.prototype && prototype !== null) {
+    throw new RangeError("Character state stat overrides must not inherit properties.");
+  }
   const forbiddenKeys = new Set(["__proto__", "prototype", "constructor"]);
-  for (const key of Object.keys(profile.statOverrides)) {
-    if (forbiddenKeys.has(key)) {
+  for (const [key, value] of Object.entries(profile.statOverrides)) {
+    if (!key.trim() || forbiddenKeys.has(key)) {
       throw new RangeError("Character state contains a forbidden stat key.");
+    }
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+      throw new RangeError("Character state stat overrides must contain finite numeric values.");
     }
   }
   if (profile.duration) {
