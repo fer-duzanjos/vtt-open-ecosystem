@@ -95,10 +95,10 @@ export interface CreateWorldGraphInput {
 
 export function createWorldGraph(input: CreateWorldGraphInput): WorldGraph {
   requireText(input.worldId, "World id");
-  const entities = input.entities.map((entity) => ({ ...entity }));
-  const relationships = (input.relationships ?? []).map((item) => ({ ...item }));
-  const characterLinks = (input.characterLinks ?? []).map((item) => ({ ...item }));
-  const timelineEvents = (input.timelineEvents ?? []).map((item) => ({ ...item, entityIds: [...item.entityIds], relationshipIds: item.relationshipIds ? [...item.relationshipIds] : undefined }));
+  const entities = input.entities.map((entity) => ({ ...entity, visibleToCharacterIds: entity.visibleToCharacterIds ? [...entity.visibleToCharacterIds] : undefined }));
+  const relationships = (input.relationships ?? []).map((item) => ({ ...item, visibleToCharacterIds: item.visibleToCharacterIds ? [...item.visibleToCharacterIds] : undefined }));
+  const characterLinks = (input.characterLinks ?? []).map((item) => ({ ...item, visibleToCharacterIds: item.visibleToCharacterIds ? [...item.visibleToCharacterIds] : undefined }));
+  const timelineEvents = (input.timelineEvents ?? []).map((item) => ({ ...item, entityIds: [...item.entityIds], relationshipIds: item.relationshipIds ? [...item.relationshipIds] : undefined, characterIds: item.characterIds ? [...item.characterIds] : undefined, visibleToCharacterIds: item.visibleToCharacterIds ? [...item.visibleToCharacterIds] : undefined }));
   const entityIds = uniqueIds(entities, "World entity");
   uniqueIds(relationships, "World relationship");
   uniqueIds(characterLinks, "Character-world link");
