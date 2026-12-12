@@ -2,3 +2,39 @@ export { rollDice } from "./dice.js";
 export type { DiceRoll } from "./dice.js";
 export { startCombat, advanceCombatTurn, setCombatantTurnEligibility } from "./combat-turns.js";
 export type { CombatantTurnEntry, CombatTurnState } from "./combat-turns.js";
+export {
+  validatePoint,
+  validateGeometry,
+  createMapEffect,
+  updateMapEffectGeometry,
+  setMapEffectLifecycle,
+} from "./map-effects.js";
+export type {
+  Point2D,
+  EffectGeometry,
+  EffectLifecycle,
+  PersistentMapEffect,
+} from "./map-effects.js";
+export {
+  createCharacterStateCollection,
+  activateCharacterState,
+  deactivateCharacterState,
+  getCharacterStateView,
+} from "./character-states.js";
+export type {
+  CharacterStateKind,
+  CharacterStateProfile,
+  ActiveCharacterState,
+  CharacterStateCollection,
+} from "./character-states.js";
+export {
+  createSceneEnvironment,
+  addEnvironmentLayer,
+  updateEnvironmentLayer,
+  removeEnvironmentLayer,
+} from "./scene-environment.js";
+export type {
+  EnvironmentEffectKind,
+  SceneEnvironmentLayer,
+  SceneEnvironmentState,
+} from "./scene-environment.js";
