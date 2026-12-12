@@ -78,6 +78,7 @@ Implemented packages include `packages/rpg-core/`, `packages/dnd5e-2014/`, `pack
 - [Story clues, player choices and consequences](docs/33-story-clues-choices-consequences.md)
 - [Asset suggestion lifecycle](docs/34-asset-suggestion-lifecycle.md)
 - [Live session runtime](docs/35-live-session-runtime.md)
+- [Text source ingestion](docs/36-text-source-ingestion.md)
 - [First vertical slice: database foundation](docs/38-first-slice-database.md)
 
 ## Contributing

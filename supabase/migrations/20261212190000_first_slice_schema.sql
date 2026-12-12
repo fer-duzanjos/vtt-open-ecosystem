@@ -1,5 +1,5 @@
 -- First vertical slice: campaigns, memberships, characters, scenes, tokens and scene events.
--- Contract: docs/36-first-slice-data-persistence-contract.md (PR #20) and ADR 001 (PR #19).
+-- Contract: docs/37-first-slice-data-persistence-contract.md (PR #20) and ADR 001 (PR #19).
 --
 -- Security model
 -- * Every table has RLS enabled and clients get SELECT only. All writes go through the
