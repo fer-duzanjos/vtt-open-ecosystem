@@ -48,3 +48,6 @@ export type {
   TokenMechanicalProjection,
   TokenLocalDisplayPreferences,
 } from "./token-projection.js";
+
+export { resolveContentCatalog } from "./content-catalog.js";
+export type { ContentDistribution, ContentImplementationStatus, ContentSource, ContentPrerequisites, CatalogEntry, ContentCatalog, ContentCatalogCharacter, ResolveContentCatalogInput, CatalogAvailability, ResolvedCatalogEntry } from "./content-catalog.js";
