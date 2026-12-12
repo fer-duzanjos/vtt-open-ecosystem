@@ -62,6 +62,7 @@ Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packag
 - [Character forms and alternate modes](docs/19-character-forms-and-modes.md)
 - [Map-linked environmental effects](docs/20-map-environment-effects.md)
 - [D&D 5e (2014) class feature systems](docs/21-dnd5e-2014-class-feature-systems.md)
+- [Character creation and import pipeline](docs/22-character-creation-and-import-pipeline.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
