@@ -54,3 +54,6 @@ export type { WildShapeCreatureProfile, WildShapeResolvedForm } from "./wild-sha
 
 export { resolveCharacterOptions } from "./character-options.js";
 export type { CharacterActionCost, CharacterOptionDefinition, CharacterOptionAvailabilityInput, CharacterOptionStatus, ResolvedCharacterOption, CharacterOptionAvailability } from "./character-options.js";
+
+export { resolveSpellCast, validateSpellcastingState } from "./spellcasting.js";
+export type { SpellAccess, SpellcastingResourceKind, CharacterSpellEntry, SpellSlotPool, CharacterSpellcastingState, SpellCastStatus, SpellCastResolution } from "./spellcasting.js";
