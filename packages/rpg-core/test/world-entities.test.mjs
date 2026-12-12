@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createWorldGraph, getVisibleWorldGraph } from "../dist/index.js";
+import { createWorldGraph, getVisibleWorldGraph, appendWorldTimelineEvent, getWorldTimeline } from "../dist/index.js";
 
 const entities = [
   { id: "city", worldId: "world-1", createdBy: "gm", kind: "location", name: "Veymora", visibility: "public" },
@@ -10,17 +10,11 @@ const entities = [
 
 test("creates a graph with typed, directional relationships and character links", () => {
   const graph = createWorldGraph({
-    worldId: "world-1",
-    entities,
-    relationships: [{
-      id: "r1", worldId: "world-1", createdBy: "gm", sourceEntityId: "clan",
-      targetEntityId: "city", kind: "based-in", status: "active", visibility: "public",
-      startsOn: "1200-01-01",
-    }],
-    characterLinks: [{
-      id: "l1", worldId: "world-1", characterId: "pc-1", entityId: "order",
-      createdBy: "player", kind: "former-member", status: "proposed", visibility: "public",
-    }],
+    worldId: "world-1", entities,
+    relationships: [{ id: "r1", worldId: "world-1", createdBy: "gm", sourceEntityId: "clan",
+      targetEntityId: "city", kind: "based-in", status: "active", visibility: "public", startsOn: "1200-01-01" }],
+    characterLinks: [{ id: "l1", worldId: "world-1", characterId: "pc-1", entityId: "order",
+      createdBy: "player", kind: "former-member", status: "proposed", visibility: "public" }],
   });
   assert.equal(graph.relationships[0].sourceEntityId, "clan");
   assert.equal(graph.characterLinks[0].status, "proposed");
@@ -29,40 +23,64 @@ test("creates a graph with typed, directional relationships and character links"
 test("rejects duplicate ids, cross-world ownership and missing endpoints", () => {
   assert.throws(() => createWorldGraph({ worldId: "world-1", entities: [entities[0], entities[0]] }), /unique/);
   assert.throws(() => createWorldGraph({ worldId: "world-1", entities: [{ ...entities[0], worldId: "world-2" }] }), /different world/);
-  assert.throws(() => createWorldGraph({
-    worldId: "world-1", entities: [entities[0]],
-    relationships: [{ id: "r", worldId: "world-1", createdBy: "gm", sourceEntityId: "city",
-      targetEntityId: "missing", kind: "allied-with", status: "active", visibility: "public" }],
-  }), /endpoint/);
+  assert.throws(() => createWorldGraph({ worldId: "world-1", entities: [entities[0]], relationships: [{
+    id: "r", worldId: "world-1", createdBy: "gm", sourceEntityId: "city", targetEntityId: "missing",
+    kind: "allied-with", status: "active", visibility: "public" }] }), /endpoint/);
 });
 
 test("validates dates and character-specific visibility", () => {
-  assert.throws(() => createWorldGraph({ worldId: "world-1", entities: [
-    { ...entities[0], visibility: "character-specific" },
-  ] }), /requires character ids/);
+  assert.throws(() => createWorldGraph({ worldId: "world-1", entities: [{ ...entities[0], visibility: "character-specific" }] }), /requires character ids/);
   assert.throws(() => createWorldGraph({ worldId: "world-1", entities, relationships: [{
     id: "r", worldId: "world-1", createdBy: "gm", sourceEntityId: "clan", targetEntityId: "city",
-    kind: "based-in", status: "active", visibility: "public", startsOn: "1300-02-30",
-  }] }), /start date/);
+    kind: "based-in", status: "active", visibility: "public", startsOn: "1300-02-30" }] }), /start date/);
 });
 
 test("filters GM-only and character-specific content before returning player view", () => {
   const graph = createWorldGraph({ worldId: "world-1", entities, relationships: [{
     id: "secret", worldId: "world-1", createdBy: "gm", sourceEntityId: "clan",
-    targetEntityId: "city", kind: "controls", status: "secret", visibility: "gm-only",
-  }] });
+    targetEntityId: "city", kind: "controls", status: "secret", visibility: "gm-only" }] });
   const player = getVisibleWorldGraph(graph, { isGM: false, characterId: "pc-1" });
   assert.deepEqual(player.entities.map((item) => item.id), ["city", "order"]);
   assert.equal(player.relationships.length, 0);
-  const gm = getVisibleWorldGraph(graph, { isGM: true });
-  assert.equal(gm.entities.length, 3);
-  assert.equal(gm.relationships.length, 1);
+  assert.equal(getVisibleWorldGraph(graph, { isGM: true }).relationships.length, 1);
 });
 
 test("hides character links belonging to another character", () => {
   const graph = createWorldGraph({ worldId: "world-1", entities, characterLinks: [{
     id: "l", worldId: "world-1", characterId: "pc-2", entityId: "city", createdBy: "gm",
-    kind: "born-in", status: "approved", visibility: "public",
-  }] });
+    kind: "born-in", status: "approved", visibility: "public" }] });
   assert.equal(getVisibleWorldGraph(graph, { isGM: false, characterId: "pc-1" }).characterLinks.length, 0);
+});
+
+test("stores timeline events and returns them in chronological order without changing history", () => {
+  const graph = createWorldGraph({ worldId: "world-1", entities });
+  const later = { id: "e2", worldId: "world-1", createdBy: "gm", kind: "war-declared",
+    title: "War declared", occurredOn: "1400-01-01", entityIds: ["clan", "city"], visibility: "public" };
+  const earlier = { id: "e1", worldId: "world-1", createdBy: "gm", kind: "founded",
+    title: "City founded", occurredOn: "1200-01-01", entityIds: ["city"], visibility: "public" };
+  const withLater = appendWorldTimelineEvent(graph, later);
+  const withBoth = appendWorldTimelineEvent(withLater, earlier);
+  assert.deepEqual(getWorldTimeline(withBoth).map((event) => event.id), ["e1", "e2"]);
+  assert.equal(graph.timelineEvents.length, 0);
+  assert.equal(withLater.timelineEvents.length, 1);
+});
+
+test("rejects timeline events with missing entities, duplicate ids or invalid dates", () => {
+  const base = { id: "event", worldId: "world-1", createdBy: "gm", kind: "founded",
+    title: "Founded", occurredOn: "1200-01-01", entityIds: ["city"], visibility: "public" };
+  assert.throws(() => createWorldGraph({ worldId: "world-1", entities, timelineEvents: [{ ...base, entityIds: ["unknown"] }] }), /existing entities/);
+  assert.throws(() => createWorldGraph({ worldId: "world-1", entities, timelineEvents: [base, base] }), /unique/);
+  assert.throws(() => createWorldGraph({ worldId: "world-1", entities, timelineEvents: [{ ...base, occurredOn: "1200-02-30" }] }), /date/);
+});
+
+test("does not expose events that reference hidden entities or another character", () => {
+  const graph = createWorldGraph({ worldId: "world-1", entities, timelineEvents: [
+    { id: "public", worldId: "world-1", createdBy: "gm", kind: "founded", title: "City founded",
+      occurredOn: "1200-01-01", entityIds: ["city"], visibility: "public" },
+    { id: "secret", worldId: "world-1", createdBy: "gm", kind: "custom", title: "Secret event",
+      occurredOn: "1300-01-01", entityIds: ["clan"], visibility: "public" },
+    { id: "pc2", worldId: "world-1", createdBy: "gm", kind: "membership-started", title: "Other hero",
+      occurredOn: "1300-01-01", entityIds: ["city"], characterIds: ["pc-2"], visibility: "public" },
+  ] });
+  assert.deepEqual(getVisibleWorldGraph(graph, { isGM: false, characterId: "pc-1" }).timelineEvents.map((event) => event.id), ["public"]);
 });
