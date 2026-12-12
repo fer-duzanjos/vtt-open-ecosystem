@@ -1,4 +1,4 @@
-export type SpellSlotProgression = "full" | "half" | "third";
+export type SpellSlotProgression = "full" | "half" | "half-rounded-up" | "third";
 
 export interface MulticlassSpellcastingContribution {
   readonly className: string;
@@ -41,6 +41,7 @@ export function getMulticlassSpellSlotProgression(
     switch (item.progression) {
       case "full": effectiveCasterLevel += item.classLevel; break;
       case "half": effectiveCasterLevel += Math.floor(item.classLevel / 2); break;
+      case "half-rounded-up": effectiveCasterLevel += Math.ceil(item.classLevel / 2); break;
       case "third":
         if (item.hasThirdCasterFeature) effectiveCasterLevel += Math.floor(item.classLevel / 3);
         break;
@@ -48,7 +49,7 @@ export function getMulticlassSpellSlotProgression(
       default: throw new RangeError("Unsupported spellcasting progression.");
     }
   }
-  if (effectiveCasterLevel > 20) effectiveCasterLevel = 20;
+  if (effectiveCasterLevel > 20) throw new RangeError("Effective multiclass caster level cannot exceed 20.");
   const slots = effectiveCasterLevel === 0
     ? []
     : [...SPELL_SLOT_TABLE[effectiveCasterLevel - 1]];
