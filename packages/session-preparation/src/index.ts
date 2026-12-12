@@ -10,7 +10,7 @@ export type PreparationNodeType =
   | "object" | "reward" | "encounter" | "handout" | "other";
 export type PreparationEdgeKind =
   | "precedes" | "alternative-to" | "reveals" | "requires" | "triggered-by"
-  | "consequence-of" | "located-at" | "involves" | "supports-clue" | "custom";
+  | "consequence-of" | "located-at" | "involves" | "supports-clue" | "offers-choice" | "leads-to" | "results-in" | "custom";
 
 export interface SessionPreparation {
   readonly id: string;
@@ -176,7 +176,7 @@ export function createPreparationGraph(input: CreatePreparationGraphInput): Prep
     if (edge.preparationId !== preparation.id || !nodeIds.has(edge.fromNodeId) || !nodeIds.has(edge.toNodeId)) {
       throw new RangeError("Preparation edge endpoints must exist in the same preparation.");
     }
-    oneOf(edge.kind, ["precedes", "alternative-to", "reveals", "requires", "triggered-by", "consequence-of", "located-at", "involves", "supports-clue", "custom"], "edge kind");
+    oneOf(edge.kind, ["precedes", "alternative-to", "reveals", "requires", "triggered-by", "consequence-of", "located-at", "involves", "supports-clue", "offers-choice", "leads-to", "results-in", "custom"], "edge kind");
   }
 
   return { preparation, sources, passages, nodes, edges };
@@ -290,3 +290,5 @@ export * from "./encounters.js";
 export * from "./encounter-runtime.js";
 
 export * from "./bundle.js";
+
+export * from "./story-graph.js";
