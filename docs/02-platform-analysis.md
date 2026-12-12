@@ -50,3 +50,26 @@ Identify companion features that can be built independently, documented integrat
 
 ## Status
 Partially researched. Foundry VTT and Owlbear Rodeo have initial official documentation findings; the reference platform and MapTool remain open research items.
+## Expanded integration findings
+
+### Foundry VTT — public API and document model
+The current Version 14 API documentation describes a client-side API for game systems, add-on modules, and scripts. It distinguishes the supported Public API from the internal Private API and explicitly discourages package developers from depending on private methods. The documentation describes a Document abstraction and more than 30 document types. Sources: https://foundryvtt.com/api/ and https://foundryvtt.com/article/users/.
+**Implication:** investigate a module that operates inside a game world using documented public APIs and respects both role and document permissions. Do not infer a general remote REST API from the client-side API documentation.
+
+### Owlbear Rodeo — room, scene, player, and permission APIs
+The SDK reference documents room metadata access and updates, with a total room metadata size limit under 16 KB. The room API exposes current room permissions. The scene API exposes readiness and scene metadata. The player API exposes role, metadata, and permission checks. The permission model includes create, update, and delete permissions for supported item layers. Sources: https://docs.owlbear.rodeo/extensions/apis/room/, https://docs.owlbear.rodeo/extensions/apis/scene/, https://docs.owlbear.rodeo/extensions/reference/permission/, and https://docs.owlbear.rodeo/extensions/apis/player/.
+**Implication:** Owlbear is a strong candidate for a small extension prototype, but room metadata is not a substitute for a full campaign database. Store only compact extension state there; keep authoritative character and campaign records in our own backend when needed.
+
+### MapTool — macros, add-on libraries, and external access
+RPTools documentation describes JavaScript macro support since MapTool 1.10 and distinguishes the GraalVM JavaScript macro environment from JavaScript running in HTML frames and overlays. Add-on libraries package reusable macro functionality. MapTool preferences document an Enable External Macro Access setting that enables functions accessing local files and HTTP services; this setting is off by default and the documentation warns of security risks. Sources: https://wiki.rptools.info/index.php/Introduction_to_Macro_Writing_With_Javascript, https://docs.rptools.info/blog/add-on-libraries/, and https://wiki.rptools.info/index.php/MapTool_Preferences.
+**Implication:** treat MapTool integration as an opt-in, user-installed macro/add-on workflow, not as a trusted always-on remote API. Any HTTP bridge must be explicitly enabled by the GM and must minimize data and permissions.
+
+## Updated preliminary assessment
+| Platform | Documented extension surface | Preliminary companion approach | Main constraint |
+|---|---|---|---|
+| Foundry VTT | Public client API, modules, systems, scripts | In-platform module | Version compatibility and role/document permissions; no generic remote API established by this research |
+| Owlbear Rodeo | TypeScript extension SDK, room/scene/player APIs | Extension panel plus compact metadata | SDK permissions and metadata size/lifecycle constraints |
+| MapTool | JavaScript macros and add-on libraries | User-installed macro/add-on with optional HTTP bridge | External access is disabled by default and carries security risk |
+| Reference platform | Research pending | Not selected | Publicly documented capabilities not yet verified |
+
+These are preliminary findings, not final integration approvals. Each adapter still requires a version-specific capability matrix and a working proof of concept.
