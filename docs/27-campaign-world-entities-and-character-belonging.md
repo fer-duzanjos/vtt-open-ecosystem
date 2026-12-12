@@ -104,3 +104,9 @@ The first platform-neutral contract is now implemented in `packages/rpg-core/src
 - Character links support proposed, approved, rejected, and historical states. This models the approval lifecycle but does not implement workflow, persistence, authentication, or authorization.
 
 The visibility projection is a domain-level filter, not a security boundary. A future server must enforce permissions independently and must never send unauthorized canon to clients. Rumors are modeled as player-visible content with an explicit rumor status/visibility; campaigns may need finer-grained audience rules later.
+
+## Timeline and historical changes
+
+The domain model now includes append-only world timeline events. Events carry an in-world date, typed event kind, affected entity IDs, optional affected character IDs, creator, and visibility. Supported event categories include founding/dissolution, alliances formed or ended, wars declared or ended, territory and leadership changes, membership changes, exile, and migration.
+
+`appendWorldTimelineEvent` returns a new graph snapshot and retains prior events; `getWorldTimeline` sorts by in-world date while preserving insertion order for events on the same date. Player projections omit events that reference hidden entities and can scope events to affected characters. This is a data contract only: it does not yet mutate the current state of an entity, execute an approval workflow, or provide persistent audit storage. Historical events should remain the source of chronology; current relationships can later be derived or explicitly maintained against that history.
