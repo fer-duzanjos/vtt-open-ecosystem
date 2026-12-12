@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createWorldGraph, getVisibleWorldGraph, appendWorldTimelineEvent, getWorldTimeline } from "../dist/index.js";
+import { createWorldGraph, getVisibleWorldGraph, appendWorldTimelineEvent, getWorldTimeline, endWorldRelationship } from "../dist/index.js";
 
 const entities = [
   { id: "city", worldId: "world-1", createdBy: "gm", kind: "location", name: "Veymora", visibility: "public" },
@@ -83,4 +83,63 @@ test("does not expose events that reference hidden entities or another character
       occurredOn: "1300-01-01", entityIds: ["city"], characterIds: ["pc-2"], visibility: "public" },
   ] });
   assert.deepEqual(getVisibleWorldGraph(graph, { isGM: false, characterId: "pc-1" }).timelineEvents.map((event) => event.id), ["public"]);
+});
+
+test("ending an active relationship preserves the old snapshot and appends a linked historical event", () => {
+  const graph = createWorldGraph({ worldId: "world-1", entities, relationships: [{
+    id: "alliance", worldId: "world-1", createdBy: "gm", sourceEntityId: "clan",
+    targetEntityId: "city", kind: "allied-with", status: "active", visibility: "public",
+    startsOn: "1200-01-01", notes: "A fragile pact",
+  }] });
+  const ended = endWorldRelationship(graph, {
+    relationshipId: "alliance", endedOn: "1300-05-01", createdBy: "gm",
+    eventId: "pact-ended", eventTitle: "The pact was broken",
+  });
+  assert.equal(graph.relationships[0].status, "active");
+  assert.equal(graph.relationships[0].endsOn, undefined);
+  assert.equal(ended.relationships[0].status, "historical");
+  assert.equal(ended.relationships[0].endsOn, "1300-05-01");
+  assert.equal(ended.relationships[0].notes, "A fragile pact");
+  assert.equal(ended.timelineEvents[0].kind, "relationship-ended");
+  assert.deepEqual(ended.timelineEvents[0].relationshipIds, ["alliance"]);
+  assert.throws(() => endWorldRelationship(ended, {
+    relationshipId: "alliance", endedOn: "1301-01-01", createdBy: "gm",
+    eventId: "pact-ended-again", eventTitle: "Duplicate end",
+  }), /Only an active relationship/);
+});
+test("rejects relationship end dates before start and duplicate event ids", () => {
+  const graph = createWorldGraph({ worldId: "world-1", entities, relationships: [{
+    id: "r", worldId: "world-1", createdBy: "gm", sourceEntityId: "clan",
+    targetEntityId: "city", kind: "rivals", status: "active", visibility: "public", startsOn: "1200-01-01",
+  }] });
+  assert.throws(() => endWorldRelationship(graph, {
+    relationshipId: "r", endedOn: "1199-12-31", createdBy: "gm",
+    eventId: "e", eventTitle: "Too early",
+  }), /End date cannot precede start date/);
+  assert.throws(() => endWorldRelationship(graph, {
+    relationshipId: "r", endedOn: "1201-01-01", createdBy: "gm",
+    eventId: "e", eventTitle: "First",
+  }) && endWorldRelationship(graph, {
+    relationshipId: "r", endedOn: "1201-01-01", createdBy: "gm",
+    eventId: "e", eventTitle: "Duplicate",
+  }), /unique/);
+});
+test("GM projection includes character links while player projections remain character-scoped", () => {
+  const graph = createWorldGraph({ worldId: "world-1", entities, characterLinks: [{
+    id: "link-pc2", worldId: "world-1", characterId: "pc-2", entityId: "city",
+    createdBy: "gm", kind: "born-in", status: "approved", visibility: "public",
+  }] });
+  assert.equal(getVisibleWorldGraph(graph, { isGM: true }).characterLinks.length, 1);
+  assert.equal(getVisibleWorldGraph(graph, { isGM: false, characterId: "pc-1" }).characterLinks.length, 0);
+});
+test("timeline events cannot reveal a hidden relationship", () => {
+  const graph = createWorldGraph({ worldId: "world-1", entities, relationships: [{
+    id: "hidden-rel", worldId: "world-1", createdBy: "gm", sourceEntityId: "city",
+    targetEntityId: "order", kind: "allied-with", status: "active", visibility: "gm-only",
+  }], timelineEvents: [{
+    id: "hidden-rel-event", worldId: "world-1", createdBy: "gm", kind: "relationship-ended",
+    title: "A secret ended", occurredOn: "1300-01-01", entityIds: ["city", "order"],
+    relationshipIds: ["hidden-rel"], visibility: "public",
+  }] });
+  assert.equal(getVisibleWorldGraph(graph, { isGM: false, characterId: "pc-1" }).timelineEvents.length, 0);
 });
