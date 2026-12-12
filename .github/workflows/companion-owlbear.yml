@@ -26,7 +26,7 @@ jobs:
           node-version: "22"
       - name: Install dependencies
         working-directory: apps/companion-owlbear
-        run: npm install
+        run: npm install --no-audit --no-fund
       - name: Build extension
         working-directory: apps/companion-owlbear
         run: npm run build
