@@ -30,6 +30,35 @@ Use natural, contemporary Mexican Spanish and address the user with **tú**:
 - Keep campaign-authored content, character names, player messages, and GM-written lore in their original language unless a user explicitly requests translation. UI localization must not silently translate player-authored content.
 - Provide accessible language names and labels in the language being selected (English, Português (Brasil), Español (México)).
 
+
+## Complete product localization (not browser translation)
+
+The application must provide its own complete, curated translations. Browser-based automatic page translation is not an acceptable localization strategy and must never be required for a player to understand or use the product. The browser may offer its own translation feature, but the product's selected locale is the authoritative source for all built-in content.
+
+Localization coverage includes, without exception:
+- Every navigation item, button, menu, dialog, setting, tooltip, placeholder, notification, toast, loading state, empty state, validation message, and recoverable error.
+- All character-sheet labels and values that are part of the rules vocabulary: six abilities, ability modifiers, all skills, saving throws, proficiency, expertise, armor class, hit points, temporary hit points, initiative, speed, movement, senses, conditions, rests, resources, and actions.
+- Ruleset content supplied by the application: class and subclass names, ancestry/species options where included, backgrounds, feats, traits, features, spells, spell schools, components, durations, ranges, equipment, weapons, armor, tools, item properties, damage types, conditions, and rules explanations.
+- Dice and check terminology, roll results, advantage/disadvantage, critical outcomes, combat tracker, turn order, initiative, encounter controls, map tools, token controls, measurement tools, chat controls, and GM controls.
+- Compendium browsing, search filters, import/export guidance, onboarding, help content, accessibility labels, and mobile-specific interface text.
+
+Rules data must use stable language-neutral identifiers. Each supported locale must provide a corresponding display name and description for every built-in rules entry exposed by the app. A character sheet must never show a translated heading beside untranslated built-in skill or ability names because a translation key is missing. Missing built-in translations are release-blocking defects for the three launch locales.
+
+## Rules terminology glossary and consistency
+
+Maintain one versioned glossary for game terminology across the character sheet, compendium, combat UI, help content, and notifications. Use the same approved term every time a concept appears in a given locale. The glossary must record the English source term, approved pt-BR term, approved es-MX term, short definition, context, and any rejected/ambiguous alternatives.
+
+For D&D 5e (2014), review the complete set of ability names, skills, saving throws, conditions, actions, spell terms, and equipment terminology as a connected vocabulary rather than translating isolated labels. Translation choices must be reviewed in context by fluent speakers and checked against the applicable licensed rules text and attribution requirements. Do not assume that a generic machine translation or browser translator knows the official or commonly understood tabletop term.
+
+## Translation completeness quality gates
+
+- Add a locale coverage report to CI that compares all required message and rules-content keys across en, pt-BR, and es-MX.
+- Fail CI when a built-in rules entry or critical UI string is missing in either pt-BR or es-MX.
+- Add tests that render representative character sheets, spell descriptions, skill lists, and combat controls in all three locales.
+- Add glossary consistency checks for duplicated concepts where feasible.
+- Include manual review of real screens at phone and desktop widths for all three locales.
+- Do not silently fall back to English for built-in rules content in pt-BR or es-MX. Show a clear internal development warning and block release until the translation is supplied. English fallback may remain available for explicitly external or user-authored content only where its original language is clearly indicated.
+
 ## Translation quality and workflow
 - English is the source language for product UI keys unless a future ADR chooses otherwise.
 - pt-BR and es-MX translations should be reviewed by fluent speakers; machine translation can propose drafts but must not be treated as final review.
