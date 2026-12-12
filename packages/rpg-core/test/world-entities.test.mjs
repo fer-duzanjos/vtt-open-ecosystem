@@ -116,10 +116,11 @@ test("rejects relationship end dates before start and duplicate event ids", () =
     relationshipId: "r", endedOn: "1199-12-31", createdBy: "gm",
     eventId: "e", eventTitle: "Too early",
   }), /End date cannot precede start date/);
-  assert.throws(() => endWorldRelationship(graph, {
-    relationshipId: "r", endedOn: "1201-01-01", createdBy: "gm",
-    eventId: "e", eventTitle: "First",
-  }) && endWorldRelationship(graph, {
+  const withExistingEvent = createWorldGraph({ worldId: "world-1", entities, relationships: graph.relationships, timelineEvents: [{
+    id: "e", worldId: "world-1", createdBy: "gm", kind: "custom", title: "Existing",
+    occurredOn: "1200-06-01", entityIds: ["city"], visibility: "public",
+  }] });
+  assert.throws(() => endWorldRelationship(withExistingEvent, {
     relationshipId: "r", endedOn: "1201-01-01", createdBy: "gm",
     eventId: "e", eventTitle: "Duplicate",
   }), /unique/);
