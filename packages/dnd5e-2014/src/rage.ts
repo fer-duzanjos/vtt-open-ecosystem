@@ -79,6 +79,7 @@ export function getRageBenefits(): {
 
 import type { DamageType } from "./damage.js";
 import type { RollMode } from "./checks.js";
+import type { AbilityName } from "./ability-scores.js";
 
 /** Adds Rage's physical damage resistances to the character's existing defenses. */
 export function getRageDamageDefenses(
@@ -93,7 +94,7 @@ export function getRageDamageDefenses(
 /** Resolves advantage/disadvantage for Strength checks and Strength saving throws while raging. */
 export function getRageStrengthRollMode(input: {
   readonly isRaging: boolean;
-  readonly ability: string;
+  readonly ability: AbilityName;
   readonly existingMode?: RollMode;
 }): RollMode {
   const existingMode = input.existingMode ?? "normal";
