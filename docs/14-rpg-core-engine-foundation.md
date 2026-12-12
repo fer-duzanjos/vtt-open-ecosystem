@@ -18,6 +18,9 @@ The default random source is `Math.random`. This is suitable for a local game pr
 
 ## D&D 5e (2014): first rules calculations
 - Ability modifier: `floor((score - 10) / 2)`.
+- All 18 skills map to their governing ability; untrained, proficient, and expertise modifiers are supported.
+- Saving throw modifiers include the relevant ability modifier and optional proficiency bonus.
+- A minimal character domain object derives all six ability modifiers, all six saving throw modifiers, and all 18 skill modifiers from ability scores, total level, and proficiency selections.
 - Ability scores accepted by this initial helper: integers from 1 through 30.
 - Proficiency bonus is based on total character level, including combined multiclass character level:
   - Levels 1–4: +2
