@@ -68,6 +68,7 @@ Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packag
 - [In-session learning assistant](docs/24-in-session-learning-assistant.md)
 - [Player feedback discovery log](docs/26-player-feedback-discovery.md)
 - [Campaign world entities and character belonging](docs/27-campaign-world-entities-and-character-belonging.md)
+- [Product inspiration review](docs/28-product-inspiration-review.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
