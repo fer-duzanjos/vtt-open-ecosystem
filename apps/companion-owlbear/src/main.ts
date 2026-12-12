@@ -7,7 +7,17 @@ if (!app) {
   throw new Error("Application root #app was not found.");
 }
 
-function render(title: string, rows: Array<[string, string]>, note?: string) {
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character] ?? character);
+}
+
+function render(title: string, rows: Array<[string, string]>, note: string) {
   app.innerHTML = `
     <section class="panel">
       <header class="header">
@@ -22,22 +32,12 @@ function render(title: string, rows: Array<[string, string]>, note?: string) {
           </div>
         `).join("")}
       </dl>
-      <p class="note">${escapeHtml(note ?? "Read-only prototype. No campaign or character data is read or changed.")}</p>
+      <p class="note">${escapeHtml(note)}</p>
     </section>
   `;
 }
 
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
-  })[character] ?? character);
-}
-
-render("Starting", [["SDK", "Waiting for platform…"]]);
+render("Starting", [["SDK", "Waiting for platform…"]], "Waiting for the extension SDK.");
 
 if (!OBR.isAvailable) {
   render("Standalone preview", [
@@ -46,26 +46,37 @@ if (!OBR.isAvailable) {
   ], "Open this extension inside a supported room to inspect live status.");
 } else {
   OBR.onReady(async () => {
-    try {
-      const sceneReady = await OBR.scene.isReady();
-      const permissions = await OBR.room.getPermissions();
+    let permissionCount = "Unavailable";
 
-      render("Connection status", [
-        ["Platform", "Connected"],
-        ["Room", OBR.room.id ? "Available" : "Unavailable"],
-        ["Scene", sceneReady ? "Ready" : "No active scene"],
-        ["Permission entries", String(permissions.length)],
-      ], "Permission count only. No player identities or campaign data are collected.");
+    const refreshStatus = async () => {
+      try {
+        const [sceneReady, permissions] = await Promise.all([
+          OBR.scene.isReady(),
+          OBR.room.getPermissions(),
+        ]);
+        permissionCount = String(permissions.length);
 
-      OBR.scene.onReadyChange((ready) => {
-        const sceneStatus = app.querySelector<HTMLElement>('[data-scene-status]');
-        if (sceneStatus) sceneStatus.textContent = ready ? "Ready" : "No active scene";
-      });
-    } catch {
-      render("Limited access", [
-        ["Platform", "Detected"],
-        ["Status", "Could not read room/scene status"],
-      ], "The SDK did not provide the expected read-only information. Check room access and extension permissions.");
-    }
+        render("Connection status", [
+          ["Platform", "Connected"],
+          ["Room", OBR.room.id ? "Available" : "Unavailable"],
+          ["Scene", sceneReady ? "Ready" : "No active scene"],
+          ["Permission entries", permissionCount],
+        ], "Read-only diagnostic. No player identities, character data, or campaign records are collected.");
+      } catch {
+        render("Limited access", [
+          ["Platform", "Detected"],
+          ["Permission entries", permissionCount],
+          ["Status", "Room/scene status unavailable"],
+        ], "The SDK did not provide the expected read-only information. Check room access and extension permissions.");
+      }
+    };
+
+    await refreshStatus();
+    OBR.scene.onReadyChange(() => {
+      void refreshStatus();
+    });
+    OBR.room.onPermissionsChange(() => {
+      void refreshStatus();
+    });
   });
 }
