@@ -71,6 +71,7 @@ Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packag
 - [Campaign world entities and character belonging](docs/27-campaign-world-entities-and-character-belonging.md)
 - [Product inspiration review](docs/28-product-inspiration-review.md)
 - [Delivery readiness audit](docs/29-delivery-readiness-audit.md)
+- [Session Preparation Studio and Campaign Calendar](docs/30-session-preparation-studio-and-campaign-calendar.md)
 
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
