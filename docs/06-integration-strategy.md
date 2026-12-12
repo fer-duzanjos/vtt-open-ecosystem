@@ -42,3 +42,11 @@ If no supported API or extension mechanism exists, prefer portable file exchange
 
 ## Acceptance criteria
 Document data flow, justify permission scope, test error behavior, and ensure the adapter can be disabled without breaking the shared rules engine.
+## Platform-specific integration posture
+- **Foundry VTT:** prefer a module using documented Public API methods. Enforce platform role and document permissions; do not depend on Private API or assume a generic remote API exists.
+- **Owlbear Rodeo:** prefer a TypeScript extension. Use room/scene/player APIs only within documented permissions. Keep room metadata small; the documented room metadata limit is under 16 KB.
+- **MapTool:** consider a user-installed macro or add-on library. Any HTTP bridge must be explicitly enabled by the GM, treated as a security-sensitive opt-in, and restricted to the minimum required data.
+- **Reference platform:** no adapter design until public documentation and authorized mechanisms have been verified.
+
+## Adapter capability contract
+Every adapter should report capabilities rather than pretending all platforms support the same operations. Suggested capability flags include characterRead, characterWrite, sceneRead, sceneWrite, combatRead, combatWrite, metadataRead, metadataWrite, and externalServiceCommunication. A capability is enabled only when the platform's current official documentation and a working test support it.
