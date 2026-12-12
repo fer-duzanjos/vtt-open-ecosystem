@@ -4,6 +4,8 @@ import { createEncounterPlan } from "../dist/encounters.js";
 import {
   createEncounterRuntimeState,
   startEncounter,
+  advanceEncounterRound,
+  recordEncounterEnvironmentEvent,
   completeEncounterObjective,
   activateEncounterPhase,
   fireEncounterTrigger,
@@ -66,4 +68,12 @@ test("rejects stale revisions and runtime state from another encounter", () => {
   const started = startEncounter(p, createEncounterRuntimeState(p), 0, evt("e1"));
   assert.throws(() => completeEncounterObjective(p, started, "rescue", 0, evt("e2")), /revision conflict/);
   assert.throws(() => startEncounter({ ...p, id: "other" }, started, 1, evt("e3")), /different encounter/);
+});
+
+test("advances rounds explicitly and records scheduled environment events", () => {
+  const p = plan();
+  const started = startEncounter(p, createEncounterRuntimeState(p), 0, evt("e1"));
+  const nextRound = advanceEncounterRound(p, started, 1, evt("e2"));
+  assert.equal(nextRound.currentRound, 2);
+  assert.throws(() => recordEncounterEnvironmentEvent(p, nextRound, "missing", 2, evt("e3")), /not found/);
 });
