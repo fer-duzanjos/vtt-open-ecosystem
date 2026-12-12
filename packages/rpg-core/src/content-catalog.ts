@@ -76,6 +76,9 @@ export function resolveContentCatalog(
   if (enabledSources.size !== input.enabledSourceIds.length) {
     throw new RangeError("Enabled source ids must be unique.");
   }
+  if ([...enabledSources].some((id) => !input.catalog.sources.some((source) => source.id === id))) {
+    throw new RangeError("Enabled source ids must refer to known catalog sources.");
+  }
   for (const [className, level] of Object.entries(input.character.classLevels)) {
     if (!className.trim() || !Number.isSafeInteger(level) || level < 1 || level > 20) {
       throw new RangeError("Character class levels must be valid integers between 1 and 20.");
@@ -106,8 +109,7 @@ export function resolveContentCatalog(
     if (entry.implementation === "planned") {
       return { entry, availability: "not-implemented", reason: "This option is planned but is not available yet." };
     }
-    // Source distribution is intentionally metadata, not a claim of permission to reproduce source text.
-    void source;
+    // Distribution metadata does not grant permission to reproduce source text.
     return { entry, availability: "available" };
   });
 }
@@ -141,7 +143,8 @@ function validateCatalog(catalog: ContentCatalog): void {
     if (!source.id.trim() || !source.name.trim() || sources.has(source.id) ||
         !Array.isArray(source.rulesetIds) || source.rulesetIds.length === 0 ||
         new Set(source.rulesetIds).size !== source.rulesetIds.length ||
-        source.rulesetIds.some((id) => !id.trim())) {
+        source.rulesetIds.some((id) => typeof id !== "string" || !id.trim()) ||
+        !["open", "licensed", "third-party", "homebrew", "unknown"].includes(source.distribution)) {
       throw new RangeError("Content sources require unique ids, names, and supported ruleset ids.");
     }
     sources.set(source.id, source);
@@ -149,7 +152,9 @@ function validateCatalog(catalog: ContentCatalog): void {
   const entries = new Set<string>();
   for (const entry of catalog.entries) {
     if (!entry.id.trim() || !entry.name.trim() || !entry.type.trim() ||
-        entries.has(entry.id) || !sources.has(entry.sourceId)) {
+        entries.has(entry.id) || !sources.has(entry.sourceId) ||
+        !["implemented", "metadata-only", "planned"].includes(entry.implementation) ||
+        typeof entry.rulesetId !== "string" || !entry.rulesetId.trim()) {
       throw new RangeError("Catalog entries require unique ids, names, types, and a known source.");
     }
     const source = sources.get(entry.sourceId)!;
