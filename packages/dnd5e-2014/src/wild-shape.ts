@@ -99,4 +99,7 @@ function validateWildShapeHitPoints(state: WildShapeHitPointState): void {
       state.beastCurrentHitPoints < 0 || state.beastCurrentHitPoints > state.beastMaximumHitPoints) {
     throw new RangeError("Beast current hit points must be between zero and beast maximum hit points.");
   }
+  if (state.active && state.beastCurrentHitPoints === 0) {
+    throw new RangeError("An active Wild Shape form must have at least 1 hit point.");
+  }
 }
