@@ -31,7 +31,7 @@ export function projectCharacterStateToToken(state: CharacterTokenMechanicalStat
   const isDead = conditions.includes("dead");
   const isUnconscious = isDead || conditions.includes("unconscious") || state.hitPoints.current <= 0;
   const statusMarkers: TokenCondition[] = isDead
-    ? [...conditions.filter((condition) => condition !== "unconscious"), "dead"]
+    ? [...conditions.filter((condition) => condition !== "unconscious" && condition !== "dead"), "dead"]
     : isUnconscious
       ? [...conditions.filter((condition) => condition !== "unconscious"), "unconscious"]
       : conditions;
