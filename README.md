@@ -64,6 +64,8 @@ Implemented so far: `apps/companion-owlbear/`, `packages/rpg-core/`, and `packag
 - [D&D 5e (2014) class feature systems](docs/21-dnd5e-2014-class-feature-systems.md)
 - [Character creation and import pipeline](docs/22-character-creation-and-import-pipeline.md)
 
+- [Application security baseline](docs/23-application-security.md)
+
 ## Contributing
 Document proposals that affect architecture, data contracts, or licensing before implementation. Keep evidence, assumptions, and decisions clearly distinguished.
 
