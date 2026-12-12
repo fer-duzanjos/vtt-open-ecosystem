@@ -41,3 +41,38 @@ export function canEnterRage(input: {
   return !input.wearingHeavyArmor &&
     (progression.usesPerLongRest === "unlimited" || input.remainingUses > 0);
 }
+
+export interface RageTurnActivity {
+  readonly unconscious: boolean;
+  readonly attackedHostileCreatureSincePreviousTurn: boolean;
+  readonly tookDamageSincePreviousTurn: boolean;
+}
+
+export function shouldEndRageAtTurnEnd(activity: RageTurnActivity): boolean {
+  if (activity.unconscious) return true;
+  return !activity.attackedHostileCreatureSincePreviousTurn &&
+    !activity.tookDamageSincePreviousTurn;
+}
+
+export function getRageDamageBonus(input: {
+  readonly barbarianLevel: number;
+  readonly meleeWeaponAttack: boolean;
+  readonly usedStrength: boolean;
+}): number {
+  const progression = getRageProgression(input.barbarianLevel);
+  return input.meleeWeaponAttack && input.usedStrength ? progression.damageBonus : 0;
+}
+
+export function getRageBenefits(): {
+  readonly strengthCheckAndSaveAdvantage: true;
+  readonly resistance: readonly ["bludgeoning", "piercing", "slashing"];
+  readonly canCastSpells: false;
+  readonly canConcentrateOnSpells: false;
+} {
+  return {
+    strengthCheckAndSaveAdvantage: true,
+    resistance: ["bludgeoning", "piercing", "slashing"],
+    canCastSpells: false,
+    canConcentrateOnSpells: false,
+  };
+}
